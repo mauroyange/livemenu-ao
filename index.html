@@ -20,7 +20,6 @@ a{color:inherit;text-decoration:none}
 :root{--lm-flame-action:#C2410C;--lm-flame-action-hover:#A33609}
 .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,247,240,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--lm-line);height:72px;display:flex;align-items:center}
 .nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;width:100%;display:flex;align-items:center;justify-content:space-between}
-.nav-logo-wrap{background:#FEFEFE;border-radius:8px;padding:4px 8px;display:inline-flex;align-items:center}
 .nav-logo-wrap img{height:44px;width:auto}
 .nav-links{display:flex;align-items:center;gap:24px}
 .nav-links a{color:var(--lm-slate);font-size:15px;font-weight:500;transition:color .2s}
@@ -151,7 +150,6 @@ a{color:inherit;text-decoration:none}
 .footer{background:var(--lm-charcoal);color:#9CA3AF;padding:48px 24px 32px}
 .footer-inner{max-width:1100px;margin:0 auto}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:32px}
-.footer-logo-wrap{background:#1A1C25;border-radius:8px;padding:4px 8px;display:inline-flex;align-items:center;margin-bottom:12px}
 .footer-logo-wrap img{height:28px;width:auto}
 .footer p{font-size:14px;line-height:1.6}
 .footer h4{color:#fff;font-size:14px;font-weight:600;margin-bottom:12px}
@@ -177,8 +175,8 @@ a{color:inherit;text-decoration:none}
 
 <nav class="nav" aria-label="Navegação principal">
   <div class="nav-inner">
-    <a href="/" class="nav-logo-wrap" aria-label="livemenu.ao — página inicial">
-      <img src="assets/livemenu-logo-claro-oficial.png" alt="livemenu.ao" width="160" height="44">
+    <a href="/" aria-label="livemenu.ao — página inicial" style="display:inline-flex;align-items:center;">
+      <img src="assets/livemenu-logo-transparente.svg" alt="livemenu.ao" width="160" height="44" style="mix-blend-mode:multiply;">
     </a>
     <div class="nav-links">
       <a href="#como-funciona">Como funciona</a>
@@ -459,8 +457,8 @@ a{color:inherit;text-decoration:none}
   <div class="footer-inner">
     <div class="footer-grid">
       <div>
-        <div class="footer-logo-wrap">
-          <img src="assets/livemenu-logo-escuro-oficial.png" alt="livemenu.ao" width="120" height="28">
+        <div style="margin-bottom:12px;">
+          <img src="assets/livemenu-logo-transparente.svg" alt="livemenu.ao" width="120" height="28" style="mix-blend-mode:screen;filter:invert(1);">
         </div>
         <p>Menu vivo para restaurantes. Actualiza por WhatsApp. Clientes veem pelo QR Code.</p>
       </div>
