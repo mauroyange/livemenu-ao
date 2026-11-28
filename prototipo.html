@@ -43,7 +43,7 @@
   .menu-section h3 { font-size:1rem; margin-bottom:8px; color:var(--laranja); }
   .menu-item { display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:#f9f9f9; border-radius:8px; margin-bottom:6px; }
   .menu-item .name { font-weight:500; }
-  .menu-item .price { font-weight:700; color:var(--laranja); }
+  .menu-item .price { font-weight:700; color:var(--laranja); font-family:'JetBrains Mono', monospace; }
   .menu-item .status { font-size:.75rem; padding:2px 8px; border-radius:10px; }
   .status.ok { background:#d4edda; color:#155724; }
   .status.esgotado { background:#f8d7da; color:#721c24; }
@@ -72,14 +72,15 @@
     .grid-2, .grid-3 { grid-template-columns:1fr; }
   }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/livemenu-icone-claro-oficial.png">
 </head>
 <body>
 
 <div class="app">
   <!-- SIDEBAR -->
   <aside class="sidebar">
-    <div class="logo">live<span>menu</span>.ao</div>
+    <img src="assets/livemenu-logo-claro-oficial.png" alt="livemenu.ao" style="height:28px; width:auto; padding:0 20px 24px;">
     <nav>
       <a href="#" class="active">📊 Dashboard</a>
       <a href="#">📋 Menu</a>
