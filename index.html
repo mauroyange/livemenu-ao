@@ -3,236 +3,284 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>livemenu.ao — Menu Digital Sempre Actualizado pelo WhatsApp</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<title>livemenu.ao — Menu vivo para restaurantes, por WhatsApp</title>
+<meta name="description" content="O menu do teu restaurante actualizado por áudio no WhatsApp. Sem painéis. Sem PDF. Clientes veem o menu ao vivo pelo QR Code na mesa.">
 <link rel="icon" type="image/png" href="assets/livemenu-icone-escuro-oficial.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
 <style>
-  :root {
-    --laranja: #E85D2A;
-    --laranja-brasa: #D14C1C;
-    --carvao: #1F2937;
-    --tinta: #111827;
-    --creme: #FFF7F0;
-    --branco: #FFFFFF;
-    --verde: #22C55E;
-    --verde-texto: #166534;
-    --cinza: #6B7280;
-    --areia: #E5DDD3;
-    --vermelho: #DC2626;
-    --ambar: #D97706;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family: 'Inter', system-ui, sans-serif; color: var(--tinta); background: var(--creme); line-height:1.6; -webkit-font-smoothing:antialiased; }
-  h1,h2,h3,h4 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
-  .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
-  .container { max-width:1120px; margin:0 auto; padding:0 24px; }
-  img { max-width:100%; height:auto; }
-
-  /* NAV */
-  nav { background:rgba(255,247,240,.85); backdrop-filter:blur(12px); border-bottom:1px solid var(--areia); padding:14px 0; position:sticky; top:0; z-index:50; }
-  nav .container { display:flex; justify-content:space-between; align-items:center; }
-  .nav-links { display:flex; gap:24px; align-items:center; }
-  .nav-links a { color:var(--cinza); text-decoration:none; font-size:.9rem; font-weight:500; transition:color .2s; }
-  .nav-links a:hover { color:var(--laranja); }
-  .nav-cta { background:var(--laranja); color:#fff; padding:10px 22px; border-radius:10px; text-decoration:none; font-weight:600; font-size:.9rem; transition:background .2s; }
-  .nav-cta:hover { background:var(--laranja-brasa); }
-
-  /* HERO */
-  .hero { padding:64px 0 48px; position:relative; overflow:hidden; }
-  .hero::before { content:''; position:absolute; top:-120px; right:-120px; width:400px; height:400px; background:radial-gradient(circle, rgba(232,93,42,.08) 0%, transparent 70%); pointer-events:none; }
-  .hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
-  .hero h1 { font-size:3.2rem; line-height:1.08; margin-bottom:20px; font-weight:800; letter-spacing:-.02em; }
-  .hero h1 .highlight { color:var(--laranja); position:relative; }
-  .hero h1 .highlight::after { content:''; position:absolute; bottom:4px; left:0; right:0; height:8px; background:rgba(232,93,42,.15); border-radius:4px; z-index:-1; }
-  .hero p { font-size:1.15rem; color:var(--cinza); margin-bottom:28px; line-height:1.7; max-width:480px; }
-  .hero-cta { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
-  .btn-primary { background:var(--laranja); color:#fff; padding:16px 32px; border-radius:12px; text-decoration:none; font-weight:700; font-size:1.05rem; transition:all .2s; box-shadow:0 4px 16px rgba(232,93,42,.25); display:inline-flex; align-items:center; gap:8px; }
-  .btn-primary:hover { background:var(--laranja-brasa); transform:translateY(-2px); box-shadow:0 6px 20px rgba(232,93,42,.3); }
-  .btn-secondary { background:var(--branco); color:var(--tinta); padding:16px 32px; border-radius:12px; text-decoration:none; font-weight:600; font-size:1.05rem; border:2px solid var(--areia); transition:all .2s; }
-  .btn-secondary:hover { border-color:var(--laranja); color:var(--laranja); }
-  .hero-trust { margin-top:16px; display:flex; gap:16px; flex-wrap:wrap; font-size:.85rem; color:var(--cinza); }
-  .hero-trust span { display:flex; align-items:center; gap:4px; }
-
-  /* PHONE MOCKUP */
-  .phone-frame { background:var(--carvao); border-radius:32px; padding:12px; box-shadow:0 24px 64px rgba(0,0,0,.15), 0 8px 24px rgba(0,0,0,.08); max-width:340px; margin:0 auto; position:relative; }
-  .phone-frame::before { content:''; position:absolute; top:8px; left:50%; transform:translateX(-50%); width:80px; height:6px; background:#333; border-radius:3px; z-index:2; }
-  .phone-screen { background:#0b141a; border-radius:24px; overflow:hidden; padding:20px 14px 14px; min-height:420px; }
-  .phone-header { text-align:center; padding:8px 0 12px; border-bottom:1px solid #1f2937; margin-bottom:12px; }
-  .phone-header .name { color:#e9edef; font-weight:600; font-size:.9rem; }
-  .phone-header .status { color:#8696a0; font-size:.7rem; }
-  .wa-bubble { padding:8px 12px; border-radius:8px; margin:6px 0; font-size:.82rem; line-height:1.5; max-width:88%; position:relative; }
-  .wa-bubble.in { background:#202c33; color:#e9edef; border-top-left-radius:2px; }
-  .wa-bubble.out { background:#005c4b; color:#e9edef; margin-left:auto; border-top-right-radius:2px; }
-  .wa-bubble .time { font-size:.65rem; color:#8696a0; text-align:right; margin-top:4px; display:block; }
-  .wa-typing { display:flex; gap:4px; padding:10px 14px; background:#202c33; border-radius:8px; width:fit-content; margin:6px 0; }
-  .wa-typing span { width:6px; height:6px; background:#8696a0; border-radius:50%; animation:typingDot 1.4s infinite; }
-  .wa-typing span:nth-child(2) { animation-delay:.2s; }
-  .wa-typing span:nth-child(3) { animation-delay:.4s; }
-  @keyframes typingDot { 0%,60%,100% { transform:translateY(0); opacity:.4; } 30% { transform:translateY(-4px); opacity:1; } }
-
-  /* MÉTRICAS */
-  .metrics { background:var(--carvao); color:#fff; padding:40px 0; }
-  .metrics-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center; }
-  .metric-num { font-size:2.4rem; font-weight:800; color:var(--laranja); font-family:'JetBrains Mono',monospace; line-height:1; }
-  .metric-label { font-size:.8rem; color:#9ca3af; margin-top:6px; }
-
-  /* SECTIONS */
-  section { padding:72px 0; }
-  section.alt { background:var(--branco); }
-  h2 { font-size:2.2rem; text-align:center; margin-bottom:12px; font-weight:800; letter-spacing:-.01em; }
-  .section-sub { text-align:center; color:var(--cinza); max-width:560px; margin:0 auto 48px; font-size:1.05rem; }
-
-  /* PROBLEMA */
-  .problem-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-  .problem-card { background:var(--branco); border:1px solid var(--areia); border-radius:16px; padding:28px 24px; transition:transform .2s, box-shadow .2s; }
-  .problem-card:hover { transform:translateY(-4px); box-shadow:0 8px 24px rgba(0,0,0,.06); }
-  .problem-card .icon-wrap { width:48px; height:48px; border-radius:12px; background:#FEE2E2; display:flex; align-items:center; justify-content:center; margin-bottom:16px; font-size:1.4rem; }
-  .problem-card h3 { font-size:1.05rem; margin-bottom:8px; font-weight:700; }
-  .problem-card p { color:var(--cinza); font-size:.9rem; line-height:1.6; }
-
-  /* ANTES/DEPOIS */
-  .compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:760px; margin:0 auto; }
-  .compare-card { border-radius:16px; padding:24px; }
-  .compare-card.before { background:#FEF2F2; border:2px solid #FECACA; }
-  .compare-card.after { background:#F0FDF4; border:2px solid #BBF7D0; }
-  .compare-card h3 { font-size:1.1rem; margin-bottom:16px; }
-  .compare-card ul { list-style:none; padding:0; }
-  .compare-card li { padding:8px 0; font-size:.9rem; border-bottom:1px solid rgba(0,0,0,.06); display:flex; align-items:center; gap:8px; }
-  .compare-card li:last-child { border-bottom:none; }
-
-  /* FEATURES */
-  .features { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-  .feature { text-align:center; padding:28px 20px; background:var(--branco); border:1px solid var(--areia); border-radius:16px; transition:transform .2s; }
-  .feature:hover { transform:translateY(-4px); }
-  .feature .icon-wrap { width:56px; height:56px; border-radius:16px; background:var(--creme); display:flex; align-items:center; justify-content:center; margin:0 auto 16px; font-size:1.6rem; }
-  .feature h3 { font-size:1rem; margin-bottom:8px; font-weight:700; }
-  .feature p { color:var(--cinza); font-size:.88rem; line-height:1.6; }
-
-  /* COMO FUNCIONA */
-  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; position:relative; }
-  .step { text-align:center; padding:24px 16px; }
-  .step-num { width:44px; height:44px; background:var(--laranja); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.1rem; margin:0 auto 16px; font-family:'JetBrains Mono',monospace; box-shadow:0 4px 12px rgba(232,93,42,.25); }
-  .step h3 { font-size:1rem; margin-bottom:6px; font-weight:700; }
-  .step p { color:var(--cinza); font-size:.85rem; line-height:1.5; }
-
-  /* PARA QUEM */
-  .audience-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; max-width:720px; margin:0 auto; }
-  .audience-item { text-align:center; padding:16px 8px; background:var(--branco); border:1px solid var(--areia); border-radius:12px; transition:transform .2s; }
-  .audience-item:hover { transform:translateY(-2px); }
-  .audience-item .emoji { font-size:1.8rem; margin-bottom:6px; }
-  .audience-item .label { font-size:.8rem; font-weight:600; color:var(--tinta); }
-
-  /* PRICING */
-  .pricing-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; max-width:960px; margin:0 auto; }
-  .price-card { border:2px solid var(--areia); border-radius:16px; padding:28px 20px; text-align:center; background:var(--branco); transition:transform .2s; }
-  .price-card.featured { border-color:var(--laranja); box-shadow:0 8px 32px rgba(232,93,42,.12); transform:scale(1.03); position:relative; }
-  .price-card.featured::before { content:'Mais popular'; position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--laranja); color:#fff; padding:4px 14px; border-radius:20px; font-size:.75rem; font-weight:700; }
-  .price-card h3 { font-size:1.1rem; margin-bottom:4px; font-weight:700; }
-  .price-card .price { font-size:2rem; font-weight:800; color:var(--laranja); margin:12px 0 4px; font-family:'JetBrains Mono',monospace; }
-  .price-card .price span { font-size:.85rem; color:var(--cinza); font-weight:400; font-family:'Inter',sans-serif; }
-  .price-card ul { list-style:none; text-align:left; margin:16px 0; }
-  .price-card ul li { padding:6px 0; border-bottom:1px solid var(--areia); font-size:.85rem; color:var(--tinta); }
-  .price-card ul li::before { content:'✓ '; color:var(--verde); font-weight:700; }
-  .price-card .cta { display:block; margin-top:16px; background:var(--carvao); color:#fff; padding:12px; border-radius:10px; text-decoration:none; font-weight:600; font-size:.9rem; transition:background .2s; }
-  .price-card.featured .cta { background:var(--laranja); }
-  .price-card .cta:hover { background:var(--laranja-brasa); }
-  .pricing-note { text-align:center; margin-top:20px; color:var(--cinza); font-size:.85rem; line-height:1.6; }
-
-  /* FAQ */
-  .faq { max-width:680px; margin:0 auto; }
-  .faq-item { border-bottom:1px solid var(--areia); padding:20px 0; }
-  .faq-item h3 { font-size:1rem; margin-bottom:8px; font-weight:700; cursor:pointer; }
-  .faq-item p { color:var(--cinza); font-size:.9rem; line-height:1.6; }
-
-  /* CTA FINAL */
-  .cta-final { background:var(--carvao); color:#fff; text-align:center; padding:80px 0; position:relative; overflow:hidden; }
-  .cta-final::before { content:''; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:600px; height:600px; background:radial-gradient(circle, rgba(232,93,42,.1) 0%, transparent 70%); pointer-events:none; }
-  .cta-final h2 { color:#fff; font-size:2.4rem; position:relative; }
-  .cta-final p { color:#9ca3af; margin-bottom:28px; position:relative; }
-
-  /* FOOTER */
-  footer { background:var(--carvao); color:#9ca3af; padding:48px 0 24px; }
-  footer .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:32px; margin-bottom:32px; }
-  footer h4 { color:#fff; font-size:.9rem; margin-bottom:12px; font-weight:700; }
-  footer a { color:#9ca3af; text-decoration:none; font-size:.85rem; display:block; padding:4px 0; transition:color .2s; }
-  footer a:hover { color:var(--laranja); }
-  footer .footer-bottom { border-top:1px solid #374151; padding-top:20px; text-align:center; font-size:.8rem; }
-
-  /* STICKY CTA */
-  #sticky-cta { position:fixed; bottom:0; left:0; right:0; background:var(--carvao); padding:12px 24px; display:flex; justify-content:space-between; align-items:center; z-index:100; transform:translateY(100%); transition:transform .3s ease; box-shadow:0 -4px 16px rgba(0,0,0,.15); }
-  #sticky-cta span { color:#fff; font-weight:600; font-size:.9rem; }
-  #sticky-cta a { background:var(--laranja); color:#fff; padding:10px 20px; border-radius:8px; text-decoration:none; font-weight:700; font-size:.85rem; }
-
-  /* ANIMATIONS */
-  @keyframes fadeInUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
-  @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-6px); } }
-  .animate-fade { animation:fadeInUp .6s ease-out both; }
-  .animate-float { animation:float 3s ease-in-out infinite; }
-
-  /* RESPONSIVE */
-  @media (max-width:768px) {
-    .hero-grid { grid-template-columns:1fr; gap:32px; }
-    .hero h1 { font-size:2.4rem; }
-    .problem-grid, .features { grid-template-columns:1fr; }
-    .compare-grid { grid-template-columns:1fr; }
-    .steps { grid-template-columns:1fr 1fr; }
-    .audience-grid { grid-template-columns:repeat(3,1fr); }
-    .pricing-grid { grid-template-columns:1fr; }
-    .price-card.featured { transform:none; }
-    .metrics-grid { grid-template-columns:repeat(2,1fr); }
-    footer .footer-grid { grid-template-columns:1fr 1fr; }
-    .phone-frame { max-width:300px; }
-  }
-  @media (max-width:480px) {
-    .steps { grid-template-columns:1fr; }
-    .audience-grid { grid-template-columns:repeat(2,1fr); }
-    footer .footer-grid { grid-template-columns:1fr; }
-  }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--lm-font-body);color:var(--lm-ink);background:var(--lm-cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+:root{--lm-flame-action:#C2410C;--lm-flame-action-hover:#A33609}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,247,240,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--lm-line);height:72px;display:flex;align-items:center}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;width:100%;display:flex;align-items:center;justify-content:space-between}
+.nav-logo-wrap{background:#FEFEFE;border-radius:8px;padding:4px 8px;display:inline-flex;align-items:center}
+.nav-logo-wrap img{height:44px;width:auto}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{color:var(--lm-slate);font-size:15px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--lm-ink)}
+.nav-links a.nav-cta{background:var(--lm-flame-action);color:#fff;padding:10px 20px;border-radius:var(--lm-radius-sm);font-weight:600;font-size:14px;transition:background-color .2s,transform .2s,box-shadow .2s}
+.nav-links a.nav-cta:hover{background:var(--lm-flame-action-hover);transform:translateY(-1px);box-shadow:0 4px 12px rgba(194,65,12,.3);color:#fff}
+.nav-links a.nav-cta:focus-visible{outline:2px solid var(--lm-flame-action);outline-offset:2px}
+@media(max-width:768px){.nav-links a:not(.nav-cta){display:none}.nav-logo-wrap img{height:36px}.nav{height:64px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:var(--lm-radius-sm);font-weight:600;font-size:16px;transition:background-color .2s,transform .2s,box-shadow .2s;cursor:pointer;border:none;min-height:44px}
+.btn-primary{background:var(--lm-flame-action);color:#fff}
+.btn-primary:hover{background:var(--lm-flame-action-hover);transform:translateY(-1px);box-shadow:0 6px 20px rgba(194,65,12,.3)}
+.btn-whatsapp{background:var(--lm-live-ink);color:#fff}
+.btn-whatsapp:hover{background:#14532d;transform:translateY(-1px);box-shadow:0 6px 20px rgba(22,101,52,.3)}
+.btn-secondary{background:transparent;color:var(--lm-ink);border:1.5px solid var(--lm-charcoal)}
+.btn-secondary:hover{background:var(--lm-charcoal);color:#fff}
+.btn-sm{padding:10px 20px;font-size:14px;min-height:40px}
+.hero{padding:140px 24px 80px;max-width:1200px;margin:0 auto}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero h1{font-family:var(--lm-font-display);font-size:clamp(2.2rem,4vw,3.2rem);font-weight:800;line-height:1.08;letter-spacing:-.02em;color:var(--lm-ink);margin-bottom:20px}
+.hero h1 .accent{color:var(--lm-flame);position:relative}
+.hero h1 .accent::after{content:'';position:absolute;bottom:2px;left:0;right:0;height:3px;background:var(--lm-flame);border-radius:2px;opacity:.3}
+.hero p{font-size:1.15rem;color:var(--lm-slate);line-height:1.7;margin-bottom:28px;max-width:520px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.hero-trust{font-size:14px;color:var(--lm-slate);display:flex;gap:16px;flex-wrap:wrap}
+.hero-trust span{display:flex;align-items:center;gap:6px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.pill{padding:8px 16px;border-radius:var(--lm-radius-pill);border:1.5px solid var(--lm-line);background:var(--lm-white);font-size:14px;font-weight:500;color:var(--lm-slate);cursor:pointer;transition:all .2s}
+.pill:hover,.pill.active{border-color:var(--lm-flame);color:var(--lm-flame);background:var(--lm-flame-soft)}
+.wa-phone{background:#0b141a;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.15);max-width:360px;margin:0 auto}
+.wa-header{background:#202c33;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.wa-avatar{width:36px;height:36px;border-radius:50%;background:var(--lm-flame);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px}
+.wa-name{color:#e9edef;font-weight:600;font-size:15px}
+.wa-status{color:#8696a0;font-size:12px}
+.wa-body{padding:16px;min-height:320px;display:flex;flex-direction:column;gap:8px}
+.wa-bubble{max-width:85%;padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.5;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.wa-bubble.play{opacity:1;transform:translateY(0)}
+.wa-bubble.received{background:#202c33;color:#e9edef;align-self:flex-start;border-bottom-left-radius:2px}
+.wa-bubble.sent{background:#005c4b;color:#e9edef;align-self:flex-end;border-bottom-right-radius:2px}
+.wa-bubble .time{font-size:11px;color:#8696a0;margin-top:4px;text-align:right}
+.wa-voice{display:flex;align-items:center;gap:8px;background:#005c4b;color:#e9edef;padding:8px 12px;border-radius:8px;align-self:flex-end;border-bottom-right-radius:2px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;max-width:85%}
+.wa-voice.play{opacity:1;transform:translateY(0)}
+.wa-voice .wave{display:flex;gap:2px;align-items:center}
+.wa-voice .wave span{width:3px;background:#e9edef;border-radius:2px;animation:wave 1s ease infinite}
+.wa-voice .wave span:nth-child(1){height:8px;animation-delay:0s}
+.wa-voice .wave span:nth-child(2){height:14px;animation-delay:.1s}
+.wa-voice .wave span:nth-child(3){height:10px;animation-delay:.2s}
+.wa-voice .wave span:nth-child(4){height:16px;animation-delay:.3s}
+.wa-voice .wave span:nth-child(5){height:12px;animation-delay:.4s}
+.wa-voice .dur{font-size:12px;color:#8696a0}
+.wa-typing{display:none;align-self:flex-start;padding:8px 12px;background:#202c33;border-radius:8px;border-bottom-left-radius:2px}
+.wa-typing.play{display:flex;gap:4px;align-items:center}
+.wa-typing span{width:6px;height:6px;background:#8696a0;border-radius:50%;animation:typingDot 1.4s infinite}
+.wa-typing span:nth-child(2){animation-delay:.2s}
+.wa-typing span:nth-child(3){animation-delay:.4s}
+.wa-preview{background:#FEF3C7;border:1px solid #D97706;border-radius:8px;padding:12px;font-size:13px;color:#92400E;align-self:flex-start;max-width:90%;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.wa-preview.play{opacity:1;transform:translateY(0)}
+.wa-preview .label{display:inline-block;background:#D97706;color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:var(--lm-radius-pill);margin-bottom:6px}
+.wa-btn{background:#25D366;color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:var(--lm-radius-sm);display:inline-block;margin-top:6px}
+.wa-live-badge{display:inline-flex;align-items:center;gap:6px;background:var(--lm-live-bg);color:var(--lm-live-ink);font-size:12px;font-weight:600;padding:4px 10px;border-radius:var(--lm-radius-pill);margin-bottom:8px}
+.wa-live-badge .dot{width:8px;height:8px;background:var(--lm-live);border-radius:50%;animation:pulse 1.6s ease-in-out infinite}
+.menu-card{background:var(--lm-white);border-radius:var(--lm-radius-lg);box-shadow:0 12px 40px rgba(0,0,0,.08);overflow:hidden;max-width:360px;margin:0 auto}
+.menu-card-header{background:var(--lm-charcoal);color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+.menu-card-header h3{font-family:var(--lm-font-display);font-size:18px;font-weight:700}
+.menu-card-header .live-dot{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--lm-live)}
+.menu-card-header .live-dot::before{content:'';width:8px;height:8px;background:var(--lm-live);border-radius:50%;animation:pulse 1.6s ease-in-out infinite}
+.menu-card-body{padding:16px 20px}
+.menu-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--lm-line)}
+.menu-item:last-child{border-bottom:none}
+.menu-item-img{width:48px;height:48px;border-radius:var(--lm-radius-sm);background:var(--lm-flame-soft);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.menu-item-info{flex:1}
+.menu-item-name{font-weight:600;font-size:15px;color:var(--lm-ink)}
+.menu-item-desc{font-size:12px;color:var(--lm-slate)}
+.menu-item-price{font-family:var(--lm-font-mono);font-weight:700;font-size:16px;color:var(--lm-ink);font-variant-numeric:tabular-nums;transition:color .3s}
+.menu-item-price.updated{color:var(--lm-flame);animation:priceFlash .6s ease}
+.menu-item-badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:var(--lm-radius-pill)}
+.menu-item-badge.soldout{background:var(--lm-soldout-bg);color:var(--lm-soldout)}
+.menu-item-badge.live{background:var(--lm-live-bg);color:var(--lm-live-ink)}
+.section{padding:80px 24px}
+.section-alt{background:var(--lm-white)}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-title{font-family:var(--lm-font-display);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;text-align:center;margin-bottom:12px;color:var(--lm-ink)}
+.section-sub{text-align:center;color:var(--lm-slate);font-size:1.05rem;max-width:640px;margin:0 auto 48px;line-height:1.7}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ba-card{border-radius:var(--lm-radius-lg);overflow:hidden;border:1px solid var(--lm-line)}
+.ba-card-header{padding:12px 20px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.ba-card-header.before{background:#FEE2E2;color:#991B1B}
+.ba-card-header.after{background:var(--lm-live-bg);color:var(--lm-live-ink)}
+.ba-card-body{padding:24px;background:var(--lm-white);min-height:200px}
+.ba-paper{background:#FEF9F0;border:1px solid #E5DDD3;border-radius:8px;padding:16px;font-size:14px;line-height:1.8;color:#555;position:relative}
+.ba-paper .crossed{text-decoration:line-through;color:#DC2626}
+.ba-paper .note{font-size:11px;color:#991B1B;font-style:italic}
+.ba-digital{display:flex;flex-direction:column;gap:8px}
+.ba-digital-item{display:flex;align-items:center;gap:10px;padding:10px;background:var(--lm-cream);border-radius:var(--lm-radius-sm)}
+.ba-digital-item .price{font-family:var(--lm-font-mono);font-weight:700;color:var(--lm-flame)}
+.ba-digital-item .badge{font-size:10px;font-weight:600;padding:2px 6px;border-radius:var(--lm-radius-pill);background:var(--lm-live-bg);color:var(--lm-live-ink)}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.step{text-align:center}
+.step-num{width:48px;height:48px;border-radius:50%;background:var(--lm-flame);color:#fff;font-family:var(--lm-font-mono);font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.step h3{font-family:var(--lm-font-display);font-size:16px;font-weight:700;margin-bottom:8px}
+.step p{font-size:14px;color:var(--lm-slate);line-height:1.6}
+.step-thumb{width:100%;aspect-ratio:4/3;border-radius:var(--lm-radius-md);background:var(--lm-flame-soft);margin-bottom:16px;display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--lm-flame);opacity:.5}
+.photo-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.photo-placeholder{aspect-ratio:4/3;border-radius:var(--lm-radius-md);background:linear-gradient(135deg,var(--lm-flame-soft),var(--lm-cream));display:flex;align-items:center;justify-content:center;color:var(--lm-slate);font-size:13px;text-align:center;padding:12px;border:1px dashed var(--lm-line)}
+.plan-card{background:var(--lm-white);border-radius:var(--lm-radius-lg);box-shadow:0 8px 32px rgba(0,0,0,.06);padding:40px;max-width:480px;margin:0 auto;text-align:center}
+.plan-selector{display:flex;gap:4px;justify-content:center;margin-bottom:24px;flex-wrap:wrap}
+.plan-opt{padding:8px 16px;border-radius:var(--lm-radius-pill);border:1.5px solid var(--lm-line);background:var(--lm-white);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;color:var(--lm-slate)}
+.plan-opt:hover,.plan-opt.active{border-color:var(--lm-flame);color:var(--lm-flame);background:var(--lm-flame-soft)}
+.plan-price{font-family:var(--lm-font-mono);font-size:3rem;font-weight:700;color:var(--lm-ink);font-variant-numeric:tabular-nums;line-height:1;margin-bottom:4px}
+.plan-price .currency{font-size:1.2rem;vertical-align:top;margin-right:4px}
+.plan-period{font-size:14px;color:var(--lm-slate);margin-bottom:8px}
+.plan-equiv{font-size:13px;color:var(--lm-slate);margin-bottom:24px}
+.plan-total{font-size:14px;color:var(--lm-slate);margin-bottom:24px}
+.plan-features{list-style:none;text-align:left;margin-bottom:28px}
+.plan-features li{padding:8px 0;font-size:15px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--lm-line)}
+.plan-features li:last-child{border-bottom:none}
+.plan-features li::before{content:'✓';color:var(--lm-live);font-weight:700;font-size:16px}
+.plan-note{font-size:13px;color:var(--lm-slate);margin-top:16px;line-height:1.6}
+.faq-list{max-width:720px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--lm-line);padding:20px 0}
+.faq-item summary{font-weight:600;font-size:16px;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';font-size:20px;color:var(--lm-slate);transition:transform .2s}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item p{margin-top:12px;color:var(--lm-slate);line-height:1.7;font-size:15px}
+.cta-final{background:linear-gradient(135deg,var(--lm-flame-soft),var(--lm-cream));padding:80px 24px;text-align:center}
+.cta-final h2{font-family:var(--lm-font-display);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;margin-bottom:16px;color:var(--lm-ink)}
+.cta-final p{color:var(--lm-slate);font-size:1.1rem;margin-bottom:28px;max-width:560px;margin-left:auto;margin-right:auto}
+.footer{background:var(--lm-charcoal);color:#9CA3AF;padding:48px 24px 32px}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:32px}
+.footer-logo-wrap{background:#1A1C25;border-radius:8px;padding:4px 8px;display:inline-flex;align-items:center;margin-bottom:12px}
+.footer-logo-wrap img{height:28px;width:auto}
+.footer p{font-size:14px;line-height:1.6}
+.footer h4{color:#fff;font-size:14px;font-weight:600;margin-bottom:12px}
+.footer a{color:#9CA3AF;font-size:14px;display:block;padding:4px 0;transition:color .2s}
+.footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid #374151;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px}
+.sticky-cta{position:fixed;bottom:0;left:0;right:0;z-index:99;background:var(--lm-charcoal);color:#fff;padding:12px 24px;display:flex;align-items:center;justify-content:center;gap:16px;transform:translateY(100%);transition:transform .3s;font-size:14px}
+.sticky-cta.visible{transform:translateY(0)}
+.sticky-cta .btn{min-height:40px;padding:8px 20px;font-size:14px}
+@media(min-width:769px){.sticky-cta{display:none}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.4)}}
+@keyframes wave{0%,100%{height:8px}50%{height:16px}}
+@keyframes typingDot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+@keyframes priceFlash{0%{color:var(--lm-flame)}100%{color:var(--lm-ink)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.wa-phone{animation:none}}
+@media(max-width:768px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero{padding:100px 20px 60px}.hero h1{font-size:2.2rem}.ba-grid{grid-template-columns:1fr}.steps-grid{grid-template-columns:repeat(2,1fr)}.photo-strip{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}.plan-card{padding:28px 20px}body{padding-bottom:72px}}
+@media(max-width:480px){.steps-grid{grid-template-columns:1fr}.photo-strip{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.hero-ctas{flex-direction:column}.hero-ctas .btn{width:100%}}
+@media(max-width:320px){.hero h1{font-size:1.8rem}.nav-logo-wrap img{height:32px}}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="container">
-    <a href="#"><img src="assets/livemenu-logo-escuro-oficial.png" alt="livemenu.ao" style="height:30px; width:auto;"></a>
+<nav class="nav" aria-label="Navegação principal">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo-wrap" aria-label="livemenu.ao — página inicial">
+      <img src="assets/livemenu-logo-claro-oficial.png" alt="livemenu.ao" width="160" height="44">
+    </a>
     <div class="nav-links">
-      <a href="#como">Como Funciona</a>
-      <a href="#precos">Planos</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#planos">Planos</a>
       <a href="#faq">FAQ</a>
-      <a href="#precos" class="nav-cta">Começar Grátis</a>
+      <a href="https://wa.me/244900000000?text=Quero%20experimentar%20o%20livemenu.ao" class="nav-cta" target="_blank" rel="noopener">Começar grátis</a>
     </div>
   </div>
 </nav>
 
-<!-- HERO -->
 <section class="hero">
-  <div class="container">
-    <div class="hero-grid">
-      <div>
-        <h1>O menu do teu restaurante <span class="highlight">sempre actualizado</span>, sem sair do WhatsApp</h1>
-        <p>Actualiza preços, pratos esgotados e fotos com um áudio de 10 segundos. Os clientes veem o menu ao vivo no QR Code da mesa. Sem painéis web, sem complicação.</p>
-        <div class="hero-cta">
-          <a href="#precos" class="btn-primary">Começar Grátis — 15 Dias</a>
-          <a href="#animacao" class="btn-secondary">Ver em Acção</a>
-        </div>
-        <div class="hero-trust">
-          <span>✓ Sem cartão de crédito</span>
-          <span>✓ Sem instalação</span>
-          <span>✓ Montagem automática por IA</span>
-        </div>
+  <div class="hero-grid">
+    <div>
+      <div class="pills">
+        <span class="pill active" data-menu="restaurante">Restaurante</span>
+        <span class="pill" data-menu="bar">Bar</span>
+        <span class="pill" data-menu="churrasqueira">Churrasqueira</span>
+        <span class="pill" data-menu="cafe">Café</span>
       </div>
-      <div class="animate-float">
-        <div class="phone-frame">
-          <div class="phone-screen">
-            <div class="phone-header">
-              <div class="name">livemenu.ao</div>
-              <div class="status">online</div>
+      <h1>Menu sempre <span class="accent">actualizado</span>, sem sair do WhatsApp</h1>
+      <p>Envia um áudio, uma foto ou um texto. A IA monta o menu. Os clientes veem pelo QR Code na mesa. Sem painéis, sem PDF, sem trabalho manual.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/244900000000?text=Quero%20experimentar%20o%20livemenu.ao%20-%2015%20dias%20gr%C3%A1tis" class="btn btn-primary" target="_blank" rel="noopener">Começar grátis — 15 dias</a>
+        <a href="#demo" class="btn btn-secondary">Ver em acção</a>
+      </div>
+      <div class="hero-trust">
+        <span>✓ 15 dias grátis</span>
+        <span>✓ Pagas por referência Multicaixa</span>
+        <span>✓ Cancelas por WhatsApp</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <div class="wa-phone" id="wa-demo" aria-label="Demonstração da conversa no WhatsApp">
+        <div class="wa-header">
+          <div class="wa-avatar">lm</div>
+          <div>
+            <div class="wa-name">livemenu.ao</div>
+            <div class="wa-status">online</div>
+          </div>
+        </div>
+        <div class="wa-body">
+          <div class="wa-voice" data-delay="0">
+            <div class="wave"><span></span><span></span><span></span><span></span><span></span></div>
+            <span class="dur">0:09</span>
+          </div>
+          <div class="wa-typing" data-delay="1200"><span></span><span></span><span></span></div>
+          <div class="wa-bubble received" data-delay="2800">
+            Entendi! A Moamba sobe para 9.000 Kz. Vou actualizar o menu.
+            <div class="time">12:34</div>
+          </div>
+          <div class="wa-preview" data-delay="4000">
+            <span class="label">Prévia</span>
+            <div style="font-weight:600;margin-bottom:4px;">Moamba de Galinha</div>
+            <div style="font-size:12px;color:#78350F;">Frango, quiabo, óleo de palma, farinha</div>
+            <div style="margin-top:8px;display:flex;align-items:center;gap:8px;">
+              <span style="font-family:var(--lm-font-mono);font-weight:700;color:var(--lm-flame);">9.000 Kz</span>
+              <span class="wa-btn">✓ Publicar</span>
             </div>
-            <div class="wa-bubble in">🎤 "A moamba subiu para 9 mil e o choco já está disponível"<span class="time">13:42</span></div>
-            <div class="wa-bubble out">📝 Alterações detectadas:<br>• Moamba: 8.500 → 9.000 Kz<br>• Choco frito: Esgotado → Disponível<br><br>Prévia: tabernadailha.livemenu.ao/preview<span class="time">13:42</span></div>
-            <div class="wa-bubble in">✓ Publicar agora<span class="time">13:43</span></div>
-            <div class="wa-bubble out">✅ Menu publicado!<br>📱 QR Code actualizado.<br>🔗 tabernadailha.livemenu.ao<span class="time">13:43</span></div>
+          </div>
+          <div class="wa-bubble received" data-delay="5600">
+            Publicado! Os clientes já veem o preço novo. 🟢
+            <div class="time">12:35</div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" aria-label="Menu público ao vivo">
+        <div class="menu-card-header">
+          <h3>Menu do Dia</h3>
+          <span class="live-dot">Ao vivo</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-item">
+            <div class="menu-item-img"> </div>
+            <div class="menu-item-info">
+              <div class="menu-item-name">Moamba de Galinha</div>
+              <div class="menu-item-desc">Frango, quiabo, óleo de palma</div>
+            </div>
+            <div class="menu-item-price" id="moamba-price">9.000 Kz</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-img"> </div>
+            <div class="menu-item-info">
+              <div class="menu-item-name">Choco Frito</div>
+              <div class="menu-item-desc">Choco, alho, limão, batata</div>
+            </div>
+            <div class="menu-item-price">6.500 Kz</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-img"> </div>
+            <div class="menu-item-info">
+              <div class="menu-item-name">Calulu de Peixe</div>
+              <div class="menu-item-desc">Peixe, legumes, óleo de palma</div>
+            </div>
+            <div><span class="menu-item-badge soldout">Esgotado</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-img"> </div>
+            <div class="menu-item-info">
+              <div class="menu-item-name">Funje com Muamba</div>
+              <div class="menu-item-desc">Funje, muamba de galinha</div>
+            </div>
+            <div class="menu-item-price">5.000 Kz</div>
           </div>
         </div>
       </div>
@@ -240,35 +288,52 @@
   </div>
 </section>
 
-<!-- MÉTRICAS -->
-<section class="metrics">
-  <div class="container">
-    <div class="metrics-grid">
-      <div><div class="metric-num">10s</div><div class="metric-label">Para actualizar o menu</div></div>
-      <div><div class="metric-num">0</div><div class="metric-label">Painéis web para aprender</div></div>
-      <div><div class="metric-num">1</div><div class="metric-label">Número de WhatsApp para tudo</div></div>
-      <div><div class="metric-num">24/7</div><div class="metric-label">Menu sempre ao vivo</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ANIMAÇÃO: FLUXO WHATSAPP -->
-<section id="animacao">
-  <div class="container">
-    <h2>Veja em acção</h2>
-    <p class="section-sub">O fluxo completo: do áudio ao menu publicado, em segundos.</p>
-    <div style="display:flex; justify-content:center;">
-      <div class="phone-frame" style="max-width:360px;">
-        <div class="phone-screen">
-          <div class="phone-header">
-            <div class="name">livemenu.ao</div>
-            <div class="status">online</div>
+<section class="section section-alt" id="demo">
+  <div class="section-inner">
+    <h2 class="section-title">Antes e depois</h2>
+    <p class="section-sub">O que muda quando o menu vive no WhatsApp.</p>
+    <div class="ba-grid">
+      <div class="ba-card">
+        <div class="ba-card-header before">✗ Antes — papel e PDF</div>
+        <div class="ba-card-body">
+          <div class="ba-paper">
+            <strong>Menu do Dia</strong><br>
+            Moamba de Galinha — <span class="crossed">8.500 Kz</span> <span class="note">(subiu ontem)</span><br>
+            Choco Frito — 6.500 Kz<br>
+            Calulu de Peixe — 7.000 Kz <span class="note">(acabou às 13h)</span><br><br>
+            <span class="note">Menu impresso há 3 semanas. Preços riscados à caneta.</span>
           </div>
-          <div id="wa-animated-container">
-            <div class="wa-bubble in" style="opacity:0; animation:fadeInUp .5s ease-out .3s forwards;">🎤 "A moamba subiu para 9 mil e o choco já está disponível"<span class="time">13:42</span></div>
-            <div class="wa-bubble out" style="opacity:0; animation:fadeInUp .5s ease-out 1.2s forwards;">📝 Alterações:<br>• Moamba: 8.500 → 9.000 Kz<br>• Choco frito: Esgotado → Disponível<br><br>Prévia: tabernadailha.livemenu.ao/preview<span class="time">13:42</span></div>
-            <div class="wa-bubble in" style="opacity:0; animation:fadeInUp .5s ease-out 2.1s forwards;">✓ Publicar agora<span class="time">13:43</span></div>
-            <div class="wa-bubble out" style="opacity:0; animation:fadeInUp .5s ease-out 3s forwards;">✅ Menu publicado!<br>📱 QR Code actualizado.<br>🔗 tabernadailha.livemenu.ao<span class="time">13:43</span></div>
+        </div>
+      </div>
+      <div class="ba-card">
+        <div class="ba-card-header after">✓ Depois — menu vivo</div>
+        <div class="ba-card-body">
+          <div class="ba-digital">
+            <div class="ba-digital-item">
+              <span style="font-size:20px;"> </span>
+              <div style="flex:1;">
+                <div style="font-weight:600;font-size:14px;">Moamba de Galinha</div>
+                <div style="font-size:12px;color:var(--lm-slate);">Actualizado há 2 min</div>
+              </div>
+              <span class="price">9.000 Kz</span>
+              <span class="badge">Ao vivo</span>
+            </div>
+            <div class="ba-digital-item">
+              <span style="font-size:20px;"> </span>
+              <div style="flex:1;">
+                <div style="font-weight:600;font-size:14px;">Choco Frito</div>
+                <div style="font-size:12px;color:var(--lm-slate);">Disponível</div>
+              </div>
+              <span class="price">6.500 Kz</span>
+            </div>
+            <div class="ba-digital-item">
+              <span style="font-size:20px;"> </span>
+              <div style="flex:1;">
+                <div style="font-weight:600;font-size:14px;">Calulu de Peixe</div>
+                <div style="font-size:12px;color:var(--lm-slate);">Acabou às 13:00</div>
+              </div>
+              <span class="menu-item-badge soldout" style="font-size:11px;padding:2px 8px;border-radius:999px;">Esgotado</span>
+            </div>
           </div>
         </div>
       </div>
@@ -276,315 +341,219 @@
   </div>
 </section>
 
-<!-- PROBLEMA -->
-<section class="alt">
-  <div class="container">
-    <h2>O problema que todos os restaurantes conhecem</h2>
-    <p class="section-sub">Menus em papel sujam, PDFs desactualizados e painéis web que ninguém tem tempo de abrir.</p>
-    <div class="problem-grid">
-      <div class="problem-card">
-        <div class="icon-wrap">📄</div>
-        <h3>Menu de papel desactualizado</h3>
-        <p>O preço mudou ontem mas o menu impresso diz o preço antigo. O cliente reclama e o dono perde tempo a explicar.</p>
-      </div>
-      <div class="problem-card">
-        <div class="icon-wrap">📱</div>
-        <h3>PDF no WhatsApp que ninguém actualiza</h3>
-        <p>Enviar o menu em PDF funciona uma vez. Quando os preços mudam, o ficheiro antigo continua a circular e ninguém actualiza.</p>
-      </div>
-      <div class="problem-card">
-        <div class="icon-wrap">🖥️</div>
-        <h3>Painéis web que exigem tempo</h3>
-        <p>Entrar num backoffice, editar prato por prato, guardar e publicar. Quem tem tempo para isso no meio do serviço?</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ANTES / DEPOIS -->
-<section>
-  <div class="container">
-    <h2>Antes e depois do livemenu.ao</h2>
-    <p class="section-sub">A diferença entre um menu que trabalha para si e um que o faz perder tempo.</p>
-    <div class="compare-grid">
-      <div class="compare-card before">
-        <h3 style="color:var(--vermelho);">❌ Antes</h3>
-        <ul>
-          <li>📄 Menu de papel desactualizado</li>
-          <li>📱 PDF antigo a circular no WhatsApp</li>
-          <li>🖥️ Entrar no backoffice para editar</li>
-          <li>⏰ 30 min para mudar um preço</li>
-          <li>😤 Cliente reclama do preço errado</li>
-        </ul>
-      </div>
-      <div class="compare-card after">
-        <h3 style="color:var(--verde-texto);">✅ Depois</h3>
-        <ul>
-          <li>📱 Menu ao vivo no QR Code</li>
-          <li>🎤 Áudio de 10 segundos actualiza tudo</li>
-          <li>🤖 IA monta e publica sozinha</li>
-          <li>⚡ 10 segundos para mudar um preço</li>
-          <li>😊 Cliente vê sempre o preço certo</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SOLUÇÃO -->
-<section class="alt">
-  <div class="container">
-    <h2>A solução: menu vivo pelo WhatsApp</h2>
-    <p class="section-sub">Com o livemenu.ao, o dono actualiza o menu com um áudio ou uma foto. A IA trata do resto.</p>
-    <div class="features">
-      <div class="feature">
-        <div class="icon-wrap">🎤</div>
-        <h3>Áudio de 10 segundos</h3>
-        <p>"A moamba subiu para 8.500 e acabou o choco." A IA percebe e aplica.</p>
-      </div>
-      <div class="feature">
-        <div class="icon-wrap">📸</div>
-        <h3>Foto do menu existente</h3>
-        <p>Manda a foto ou PDF do menu actual. A IA monta tudo em 2 minutos.</p>
-      </div>
-      <div class="feature">
-        <div class="icon-wrap">✅</div>
-        <h3>Prévia antes de publicar</h3>
-        <p>A IA mostra o que vai mudar. Só publica quando o dono diz "OK".</p>
-      </div>
-      <div class="feature">
-        <div class="icon-wrap">📱</div>
-        <h3>QR Code na mesa</h3>
-        <p>O cliente lê o QR e vê o menu ao vivo, sempre actualizado, no telemóvel.</p>
-      </div>
-      <div class="feature">
-        <div class="icon-wrap">🌐</div>
-        <h3>Subdomínio próprio</h3>
-        <p>casa.livemenu.ao — link directo para partilhar nas redes sociais.</p>
-      </div>
-      <div class="feature">
-        <div class="icon-wrap">💳</div>
-        <h3>Pagamento por referência</h3>
-        <p>Referência Multicaixa automática. Sem comprovativos, sem confusão.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- COMO FUNCIONA -->
-<section id="como">
-  <div class="container">
-    <h2>Como funciona em 4 passos</h2>
-    <p class="section-sub">Do cadastro ao menu ao vivo em minutos.</p>
-    <div class="steps">
+<section class="section" id="como-funciona">
+  <div class="section-inner">
+    <h2 class="section-title">Como funciona</h2>
+    <p class="section-sub">Quatro passos. Sem instalação, sem formação, sem painéis.</p>
+    <div class="steps-grid">
       <div class="step">
+        <div class="step-thumb" aria-hidden="true"> </div>
         <div class="step-num">1</div>
-        <h3>Cadastro</h3>
-        <p>O dono cria conta, regista 1-3 números de WhatsApp autorizados e escolhe o plano.</p>
+        <h3>Registo</h3>
+        <p>Envias o nome do restaurante e o menu actual (PDF ou foto) pelo WhatsApp.</p>
       </div>
       <div class="step">
+        <div class="step-thumb" aria-hidden="true"> </div>
         <div class="step-num">2</div>
-        <h3>Envio do menu</h3>
-        <p>Envia a foto ou PDF do menu actual pelo WhatsApp. A IA monta tudo.</p>
+        <h3>Montagem</h3>
+        <p>A IA lê o menu e monta tudo em minutos. Recebes a prévia para aprovar.</p>
       </div>
       <div class="step">
+        <div class="step-thumb" aria-hidden="true"> </div>
         <div class="step-num">3</div>
-        <h3>Aprovação</h3>
-        <p>A IA envia a prévia. O dono confirma com um toque.</p>
+        <h3>QR Code</h3>
+        <p>Imprimes o cartão A6 e colocas na mesa. Os clientes apontam e veem o menu.</p>
       </div>
       <div class="step">
+        <div class="step-thumb" aria-hidden="true"> </div>
         <div class="step-num">4</div>
-        <h3>Menu ao vivo</h3>
-        <p>QR Code e link prontos. Imprime e coloca nas mesas.</p>
+        <h3>Actualizações</h3>
+        <p>Manda um áudio: "a Moamba subiu para 9.000". O menu muda em segundos.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PARA QUEM -->
-<section class="alt">
-  <div class="container">
-    <h2>Para quem é o livemenu.ao?</h2>
-    <p class="section-sub">Qualquer negócio de restauração que queira ter o menu sempre actualizado sem complicação.</p>
-    <div class="audience-grid">
-      <div class="audience-item"><div class="emoji">🍽️</div><div class="label">Restaurantes</div></div>
-      <div class="audience-item"><div class="emoji">🍺</div><div class="label">Bares</div></div>
-      <div class="audience-item"><div class="emoji">☕</div><div class="label">Cafés</div></div>
-      <div class="audience-item"><div class="emoji">🥩</div><div class="label">Churrasqueiras</div></div>
-      <div class="audience-item"><div class="emoji">🍰</div><div class="label">Pastelarias</div></div>
-      <div class="audience-item"><div class="emoji">🥡</div><div class="label">Roulottes</div></div>
+<section class="section section-alt">
+  <div class="section-inner">
+    <h2 class="section-title">Para quem é</h2>
+    <p class="section-sub">Qualquer negócio de comida que muda preços ou pratos com frequência.</p>
+    <div class="photo-strip">
+      <div class="photo-placeholder">Foto: churrasqueira em Luanda</div>
+      <div class="photo-placeholder">Foto: esplanada de café</div>
+      <div class="photo-placeholder">Foto: roulotte noturna</div>
+      <div class="photo-placeholder">Foto: restaurante familiar</div>
     </div>
   </div>
 </section>
 
-<!-- PREÇOS -->
-<section id="precos">
-  <div class="container">
-    <h2>Planos simples, sem surpresas</h2>
-    <p class="section-sub">Paga por referência Multicaixa. Sem comprovativos manuais.</p>
-    <div class="pricing-grid">
-      <div class="price-card">
-        <h3>Mensal</h3>
-        <div class="price">6.000 <span>Kz/mês</span></div>
-        <ul>
-          <li>Menu digital ao vivo</li>
-          <li>Subdomínio próprio</li>
-          <li>QR Code para mesa</li>
-          <li>Actualizações ilimitadas</li>
-          <li>Suporte por IA</li>
-        </ul>
-        <a href="#" class="cta">Começar</a>
+<section class="section" id="planos">
+  <div class="section-inner">
+    <h2 class="section-title">Planos</h2>
+    <p class="section-sub">Um preço. Um número de WhatsApp. Sem surpresas.</p>
+    <div class="plan-card">
+      <div class="plan-selector" role="radiogroup" aria-label="Período de pagamento">
+        <button class="plan-opt active" data-period="monthly" role="radio" aria-checked="true">Mensal</button>
+        <button class="plan-opt" data-period="quarterly" role="radio" aria-checked="false">Trimestral</button>
+        <button class="plan-opt" data-period="biannual" role="radio" aria-checked="false">Semestral</button>
+        <button class="plan-opt" data-period="annual" role="radio" aria-checked="false">Anual</button>
       </div>
-      <div class="price-card featured">
-        <h3>Trimestral</h3>
-        <div class="price">16.200 <span>Kz/3 meses</span></div>
-        <ul>
-          <li>Tudo do Mensal</li>
-          <li>10% de desconto</li>
-          <li>Montagem incluída</li>
-          <li>Lembrete automático</li>
-        </ul>
-        <a href="#" class="cta">Começar</a>
-      </div>
-      <div class="price-card">
-        <h3>Semestral</h3>
-        <div class="price">30.000 <span>Kz/6 meses</span></div>
-        <ul>
-          <li>Tudo do Mensal</li>
-          <li>1 mês grátis</li>
-          <li>Montagem incluída</li>
-          <li>Suporte prioritário</li>
-        </ul>
-        <a href="#" class="cta">Começar</a>
-      </div>
-      <div class="price-card">
-        <h3>Anual</h3>
-        <div class="price">60.000 <span>Kz/ano</span></div>
-        <ul>
-          <li>Tudo do Mensal</li>
-          <li>2 meses grátis</li>
-          <li>Montagem incluída</li>
-          <li>Suporte prioritário</li>
-        </ul>
-        <a href="#" class="cta">Começar</a>
-      </div>
-    </div>
-    <p class="pricing-note">
-      Taxa de montagem opcional: 15.000 Kz (só se preferir que a equipa trate de tudo).<br>
-      Envie o ficheiro do menu existente pelo WhatsApp e a IA monta sem custo extra.
-    </p>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq" class="alt">
-  <div class="container">
-    <h2>Perguntas frequentes</h2>
-    <p class="section-sub">Tudo o que precisa de saber antes de começar.</p>
-    <div class="faq">
-      <div class="faq-item">
-        <h3>Preciso de saber usar computador?</h3>
-        <p>Não. Tudo funciona pelo WhatsApp. Envie áudio, texto ou foto e a IA trata do resto.</p>
-      </div>
-      <div class="faq-item">
-        <h3>E se me enganar num preço?</h3>
-        <p>A IA mostra sempre uma prévia antes de publicar. Só publica quando confirma com "OK". E há histórico de versões para desfazer.</p>
-      </div>
-      <div class="faq-item">
-        <h3>O menu funciona sem internet no telemóvel do cliente?</h3>
-        <p>Não — o cliente precisa de internet para ver o menu. Mas o QR Code pode ser lido offline e o link abre quando houver rede.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Como é feito o pagamento?</h3>
-        <p>Por referência Multicaixa / Multicaixa Express. A IA envia a referência no WhatsApp. Quando paga, o sistema renova automaticamente.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Posso mudar de plano a qualquer momento?</h3>
-        <p>Sim. Basta enviar mensagem no WhatsApp e a IA trata da mudança.</p>
-      </div>
-      <div class="faq-item">
-        <h3>O menu é seguro?</h3>
-        <p>Sim. Cada restaurante tem os seus dados isolados. O menu só é alterado por números autorizados e sempre com confirmação.</p>
-      </div>
+      <div class="plan-price"><span class="currency">Kz</span><span id="plan-amount">6.000</span></div>
+      <div class="plan-period" id="plan-period-label">por mês</div>
+      <div class="plan-equiv" id="plan-equiv">Equivalente a 6.000 Kz/mês</div>
+      <div class="plan-total" id="plan-total">Total: 6.000 Kz</div>
+      <ul class="plan-features">
+        <li>Menu ilimitado (pratos, categorias, fotos)</li>
+        <li>Actualizações por áudio, foto ou texto</li>
+        <li>QR Code para mesa (imprimível)</li>
+        <li>Subdomínio próprio (nome.livemenu.ao)</li>
+        <li>Prévia antes de publicar</li>
+        <li>Suporte por WhatsApp</li>
+      </ul>
+      <a href="https://wa.me/244900000000?text=Quero%20experimentar%20o%20livemenu.ao%20-%20plano%20mensal%2C%2015%20dias%20gr%C3%A1tis" class="btn btn-primary" id="plan-cta" target="_blank" rel="noopener" style="width:100%;">Começar grátis — 15 dias</a>
+      <p class="plan-note">Montagem automática por IA incluída. Sem taxa de montagem se enviares o menu existente por WhatsApp. 15 dias grátis, sem cartão de crédito. Pagamento por referência Multicaixa após o período de teste.</p>
     </div>
   </div>
 </section>
 
-<!-- CTA FINAL -->
+<section class="section section-alt" id="faq">
+  <div class="section-inner">
+    <h2 class="section-title">Perguntas frequentes</h2>
+    <p class="section-sub">Respostas directas, sem rodeios.</p>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Preciso de internet para ver o menu?</summary>
+        <p>Sim. O menu é uma página web. Sem internet, o QR Code não carrega. Mas o menu fica guardado no telemóvel do cliente depois de abrir uma vez.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Posso ter fotos dos pratos?</summary>
+        <p>Sim. Envia a foto pelo WhatsApp e a IA associa ao prato. Podes também enviar fotos novas a qualquer momento.</p>
+      </details>
+      <details class="faq-item">
+        <summary>O que acontece se não pagar?</summary>
+        <p>O menu continua visível por 7 dias após o vencimento. Depois, a página mostra "Menu temporariamente indisponível" até regularizares.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Posso cancelar quando quiser?</summary>
+        <p>Sim. Basta enviar "cancelar" pelo WhatsApp. O menu fica activo até ao fim do período pago.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Funciona para vários restaurantes ou franquias?</summary>
+        <p>Cada restaurante tem o seu próprio número de WhatsApp autorizado e subdomínio. Para várias lojas, contacta-nos para um plano personalizado.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Os clientes precisam de instalar uma app?</summary>
+        <p>Não. O menu abre no browser do telemóvel. Basta apontar a câmara ao QR Code.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <section class="cta-final">
-  <div class="container">
-    <h2>Pronto para ter o menu sempre actualizado?</h2>
-    <p>Comece hoje. Envie o ficheiro do seu menu pelo WhatsApp e tenha o QR Code pronto em minutos.</p>
-    <a href="#precos" class="btn-primary" style="font-size:1.1rem; padding:18px 36px;">Começar Agora — 15 Dias Grátis</a>
-  </div>
+  <h2>Pronto para ter o menu sempre actualizado?</h2>
+  <p>15 dias grátis. Sem cartão de crédito. Montagem automática por IA. Começa hoje pelo WhatsApp.</p>
+  <a href="https://wa.me/244900000000?text=Quero%20experimentar%20o%20livemenu.ao%20-%2015%20dias%20gr%C3%A1tis" class="btn btn-whatsapp" target="_blank" rel="noopener">Falar no WhatsApp</a>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="container">
+<footer class="footer">
+  <div class="footer-inner">
     <div class="footer-grid">
       <div>
-        <img src="assets/livemenu-logo-claro-oficial.png" alt="livemenu.ao" style="height:28px; width:auto; margin-bottom:12px;">
-        <p style="font-size:.85rem; line-height:1.6;">Menu digital sempre vivo.<br>Actualizado pelo WhatsApp, sem complicação.</p>
+        <div class="footer-logo-wrap">
+          <img src="assets/livemenu-logo-escuro-oficial.png" alt="livemenu.ao" width="120" height="28">
+        </div>
+        <p>Menu vivo para restaurantes. Actualiza por WhatsApp. Clientes veem pelo QR Code.</p>
       </div>
       <div>
         <h4>Produto</h4>
-        <a href="#como">Como Funciona</a>
-        <a href="#precos">Planos</a>
-        <a href="#animacao">Demonstração</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#planos">Planos</a>
+        <a href="#faq">FAQ</a>
       </div>
       <div>
         <h4>Suporte</h4>
-        <a href="#faq">FAQ</a>
-        <a href="#">Contacto</a>
-        <a href="#">Termos</a>
+        <a href="https://wa.me/244900000000" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:geral@livemenu.ao">E-mail</a>
       </div>
       <div>
         <h4>Legal</h4>
-        <a href="#">Privacidade</a>
         <a href="#">Termos de Uso</a>
+        <a href="#">Privacidade</a>
       </div>
     </div>
     <div class="footer-bottom">
-      &copy; 2026 livemenu.ao — Todos os direitos reservados
+      <span>© 2026 livemenu.ao — Um produto NKENTO</span>
+      <span>Feito em Angola 🇦🇴</span>
     </div>
   </div>
 </footer>
 
-<!-- STICKY CTA -->
-<div id="sticky-cta">
-  <span>Menu sempre actualizado pelo WhatsApp</span>
-  <a href="#precos">Começar Grátis</a>
+<div class="sticky-cta" id="sticky-cta" role="complementary" aria-label="Começar">
+  <span>Começa grátis — 15 dias</span>
+  <a href="https://wa.me/244900000000?text=Quero%20experimentar%20o%20livemenu.ao%20-%2015%20dias%20gr%C3%A1tis" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Começar</a>
 </div>
 
 <script>
-window.addEventListener('scroll', function() {
-  var hero = document.querySelector('.hero');
-  var sticky = document.getElementById('sticky-cta');
-  if (hero && sticky) {
-    var heroBottom = hero.getBoundingClientRect().bottom;
-    sticky.style.transform = heroBottom < 0 ? 'translateY(0)' : 'translateY(100%)';
-  }
+const plans = {
+  monthly: { amount: '6.000', period: 'por mês', equiv: 'Equivalente a 6.000 Kz/mês', total: 'Total: 6.000 Kz', msg: 'plano%20mensal' },
+  quarterly: { amount: '5.400', period: 'por mês', equiv: 'Equivalente a 5.400 Kz/mês', total: 'Total: 16.200 Kz (3 meses)', msg: 'plano%20trimestral' },
+  biannual: { amount: '5.000', period: 'por mês', equiv: 'Equivalente a 5.000 Kz/mês', total: 'Total: 30.000 Kz (6 meses)', msg: 'plano%20semestral' },
+  annual: { amount: '5.000', period: 'por mês', equiv: 'Equivalente a 5.000 Kz/mês', total: 'Total: 60.000 Kz (12 meses)', msg: 'plano%20anual' }
+};
+document.querySelectorAll('.plan-opt').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.plan-opt').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-checked','false'); });
+    btn.classList.add('active'); btn.setAttribute('aria-checked','true');
+    const p = plans[btn.dataset.period];
+    document.getElementById('plan-amount').textContent = p.amount;
+    document.getElementById('plan-period-label').textContent = p.period;
+    document.getElementById('plan-equiv').textContent = p.equiv;
+    document.getElementById('plan-total').textContent = p.total;
+    document.getElementById('plan-cta').href = 'https://wa.me/244900000000?text=Quero%20experimentar%20o%20livemenu.ao%20-%20' + p.msg + '%2C%2015%20dias%20gr%C3%A1tis';
+  });
 });
-// Loop WhatsApp animation
-(function() {
-  var container = document.getElementById('wa-animated-container');
-  if (!container) return;
-  var msgs = container.querySelectorAll('.wa-bubble');
-  function replay() {
-    msgs.forEach(function(m) {
-      m.style.animation = 'none';
-      m.offsetHeight;
-      m.style.animation = '';
-    });
-  }
-  setInterval(replay, 7000);
-})();
-// Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach(function(a) {
-  a.addEventListener('click', function(e) {
-    var t = document.querySelector(a.getAttribute('href'));
-    if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+const demo = document.getElementById('wa-demo');
+const bubbles = demo.querySelectorAll('[data-delay]');
+function playDemo() {
+  bubbles.forEach(el => el.classList.remove('play'));
+  void demo.offsetHeight;
+  bubbles.forEach(el => {
+    const delay = parseInt(el.dataset.delay, 10);
+    setTimeout(() => el.classList.add('play'), delay);
+  });
+}
+if ('IntersectionObserver' in window) {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { playDemo(); } });
+  }, { threshold: 0.3 });
+  obs.observe(demo);
+} else {
+  playDemo();
+}
+const sticky = document.getElementById('sticky-cta');
+const hero = document.querySelector('.hero');
+if ('IntersectionObserver' in window && hero) {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { sticky.classList.toggle('visible', !e.isIntersecting); });
+  }, { threshold: 0 });
+  obs.observe(hero);
+}
+document.querySelectorAll('.pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+  });
+});
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    if (id === '#') return;
+    const target = document.querySelector(id);
+    if (target) {
+      e.preventDefault();
+      const y = target.getBoundingClientRect().top + window.scrollY - 88;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
   });
 });
 </script>

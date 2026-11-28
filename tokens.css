@@ -1,0 +1,45 @@
+/* Design Tokens Oficiais — livemenu.ao (Sistema Visual v1.0) */
+:root {
+  /* Marca */
+  --lm-flame: #E85D2A;       /* Laranja-apetite: acção primária, destaque .ao, pulso ao vivo */
+  --lm-flame-hover: #D14C1C;
+  --lm-flame-soft: #FDECE5;
+
+  /* Neutros (Modo Claro - padrão menus & site) */
+  --lm-charcoal: #1F2937;    /* Carvão profundo: títulos, fundos escuros, wordmark */
+  --lm-ink: #111827;         /* Texto forte */
+  --lm-cream: #FFF7F0;       /* Creme quente: fundo editorial acolhedor */
+  --lm-white: #FFFFFF;       /* Cartões e superfícies elevadas */
+  --lm-slate: #6B7280;       /* Cinza-neutro: descrições, legendas */
+  --lm-line: #E5DDD3;        /* Bordas e divisórias subtis */
+
+  /* Semânticos */
+  --lm-live: #22C55E;        /* Verde-fresco: ao vivo / publicado / WhatsApp */
+  --lm-live-bg: #DCFCE7;
+  --lm-live-ink: #166534;
+  --lm-warn: #D97706;        /* Rascunho / prévia pendente */
+  --lm-warn-bg: #FEF3C7;
+  --lm-soldout: #DC2626;     /* Prato esgotado */
+  --lm-soldout-bg: #FEE2E2;
+
+  /* Tipografia */
+  --lm-font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --lm-font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --lm-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Raios e Espaçamento */
+  --lm-radius-sm: 8px;
+  --lm-radius-md: 14px;
+  --lm-radius-lg: 20px;
+  --lm-radius-pill: 999px;
+}
+
+[data-theme="dark"] {
+  --lm-cream: #111827;
+  --lm-white: #1F2937;
+  --lm-ink: #F9FAFB;
+  --lm-charcoal: #F9FAFB;
+  --lm-slate: #9CA3AF;
+  --lm-line: #374151;
+  --lm-flame-soft: #3B1E14;
+}
