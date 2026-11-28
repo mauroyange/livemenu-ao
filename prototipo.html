@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protótipo — Plataforma livemenu.ao</title>
+<style>
+  :root {
+    --laranja: #E85D2A;
+    --carvao: #1F2937;
+    --creme: #FFF7F0;
+    --verde: #22C55E;
+    --cinza: #6B7280;
+    --branco: #FFFFFF;
+    --sidebar: #1a1a2e;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: 'Inter', system-ui, sans-serif; color: var(--carvao); background:#f5f5f5; line-height:1.5; }
+  h1,h2,h3 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+  /* LAYOUT */
+  .app { display:flex; min-height:100vh; }
+  .sidebar { width:220px; background:var(--sidebar); color:#fff; padding:20px 0; flex-shrink:0; }
+  .sidebar .logo { font-size:1.3rem; font-weight:800; padding:0 20px 24px; border-bottom:1px solid #333; }
+  .sidebar .logo span { color:var(--laranja); }
+  .sidebar nav a { display:block; padding:12px 20px; color:#aaa; text-decoration:none; font-size:.9rem; }
+  .sidebar nav a.active { color:#fff; background:rgba(232,93,42,.15); border-left:3px solid var(--laranja); }
+  .sidebar nav a:hover { color:#fff; background:rgba(255,255,255,.05); }
+  .main { flex:1; padding:24px; overflow-y:auto; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+  .topbar h1 { font-size:1.5rem; }
+  .topbar .user { color:var(--cinza); font-size:.9rem; }
+  /* CARDS */
+  .card { background:#fff; border-radius:12px; padding:20px; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  .card h2 { font-size:1.2rem; margin-bottom:16px; }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  /* STATS */
+  .stat { text-align:center; padding:16px; background:var(--creme); border-radius:10px; }
+  .stat .num { font-size:1.8rem; font-weight:800; color:var(--laranja); }
+  .stat .label { font-size:.8rem; color:var(--cinza); }
+  /* MENU EDITOR */
+  .menu-section { margin-bottom:16px; }
+  .menu-section h3 { font-size:1rem; margin-bottom:8px; color:var(--laranja); }
+  .menu-item { display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:#f9f9f9; border-radius:8px; margin-bottom:6px; }
+  .menu-item .name { font-weight:500; }
+  .menu-item .price { font-weight:700; color:var(--laranja); }
+  .menu-item .status { font-size:.75rem; padding:2px 8px; border-radius:10px; }
+  .status.ok { background:#d4edda; color:#155724; }
+  .status.esgotado { background:#f8d7da; color:#721c24; }
+  /* WHATSAPP SIM */
+  .wa-panel { background:#0b141a; border-radius:12px; padding:16px; color:#fff; max-width:380px; margin:0 auto; }
+  .wa-header { text-align:center; padding:8px; border-bottom:1px solid #222; margin-bottom:12px; font-weight:600; color:#8696a0; }
+  .wa-msg { padding:8px 12px; border-radius:8px; margin:6px 0; font-size:.85rem; max-width:85%; }
+  .wa-msg.in { background:#202c33; }
+  .wa-msg.out { background:#005c4b; margin-left:auto; }
+  .wa-msg .time { font-size:.7rem; color:#8696a0; text-align:right; margin-top:4px; }
+  .wa-input { display:flex; gap:8px; margin-top:12px; }
+  .wa-input input { flex:1; padding:8px 12px; border-radius:20px; border:none; background:#202c33; color:#fff; }
+  .wa-input button { background:var(--laranja); color:#fff; border:none; padding:8px 16px; border-radius:20px; cursor:pointer; }
+  /* QR */
+  .qr-box { text-align:center; padding:24px; }
+  .qr-code { width:160px; height:160px; background:#fff; border:2px solid #ddd; border-radius:8px; margin:0 auto 12px; display:flex; align-items:center; justify-content:center; font-size:3rem; }
+  /* TABS */
+  .tabs { display:flex; gap:8px; margin-bottom:16px; }
+  .tab { padding:8px 16px; border-radius:8px; cursor:pointer; background:#eee; font-size:.9rem; }
+  .tab.active { background:var(--laranja); color:#fff; }
+  .tab-content { display:none; }
+  .tab-content.active { display:block; }
+  @media (max-width:768px) {
+    .app { flex-direction:column; }
+    .sidebar { width:100%; }
+    .grid-2, .grid-3 { grid-template-columns:1fr; }
+  }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">live<span>menu</span>.ao</div>
+    <nav>
+      <a href="#" class="active">📊 Dashboard</a>
+      <a href="#">📋 Menu</a>
+      <a href="#">📱 WhatsApp</a>
+      <a href="#">🔲 QR Code</a>
+      <a href="#">💳 Pagamento</a>
+      <a href="#">⚙️ Definições</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <h1>Dashboard — Taberna da Ilha</h1>
+      <div class="user">Plano: Trimestral · Expira: 28/02/2027</div>
+    </div>
+
+    <!-- STATS -->
+    <div class="grid-3" style="margin-bottom:20px;">
+      <div class="stat"><div class="num">47</div><div class="label">Visualizações do menu (hoje)</div></div>
+      <div class="stat"><div class="num">3</div><div class="label">Alterações esta semana</div></div>
+      <div class="stat"><div class="num">6.000</div><div class="label">Kz/mês (plano actual)</div></div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('menu')">📋 Menu ao Vivo</div>
+      <div class="tab" onclick="showTab('whatsapp')">📱 WhatsApp</div>
+      <div class="tab" onclick="showTab('qr')">🔲 QR Code</div>
+      <div class="tab" onclick="showTab('pagamento')">💳 Pagamento</div>
+    </div>
+
+    <!-- TAB: MENU -->
+    <div id="tab-menu" class="tab-content active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Menu Publicado (ao vivo)</h2>
+          <div class="menu-section">
+            <h3>Entradas</h3>
+            <div class="menu-item"><span class="name">Sopa de legumes</span><span class="price">2.500 Kz</span><span class="status ok">Disponível</span></div>
+            <div class="menu-item"><span class="name">Rissóis de camarão (4 un.)</span><span class="price">3.000 Kz</span><span class="status ok">Disponível</span></div>
+          </div>
+          <div class="menu-section">
+            <h3>Pratos Principais</h3>
+            <div class="menu-item"><span class="name">Moamba de galinha</span><span class="price">8.500 Kz</span><span class="status ok">Disponível</span></div>
+            <div class="menu-item"><span class="name">Calulu de peixe</span><span class="price">9.000 Kz</span><span class="status ok">Disponível</span></div>
+            <div class="menu-item"><span class="name">Choco frito</span><span class="price">7.500 Kz</span><span class="status esgotado">Esgotado</span></div>
+          </div>
+          <div class="menu-section">
+            <h3>Bebidas</h3>
+            <div class="menu-item"><span class="name">Cuca (cerveja)</span><span class="price">1.500 Kz</span><span class="status ok">Disponível</span></div>
+            <div class="menu-item"><span class="name">Água 0.5L</span><span class="price">500 Kz</span><span class="status ok">Disponível</span></div>
+          </div>
+          <p style="color:var(--cinza); font-size:.8rem; margin-top:12px;">Última actualização: 28/11/2026 às 13:45 · por áudio WhatsApp</p>
+        </div>
+        <div class="card">
+          <h2>Rascunho Pendente</h2>
+          <p style="color:var(--cinza); margin-bottom:12px;">Alterações por aplicar:</p>
+          <div class="menu-item"><span class="name">Moamba de galinha</span><span class="price">8.500 → 9.000 Kz</span></div>
+          <div class="menu-item"><span class="name">Choco frito</span><span class="price">Esgotado → Disponível</span></div>
+          <div style="margin-top:16px; display:flex; gap:8px;">
+            <button style="background:var(--verde); color:#fff; border:none; padding:10px 20px; border-radius:8px; cursor:pointer; font-weight:600;">✓ Publicar</button>
+            <button style="background:#eee; color:var(--carvao); border:none; padding:10px 20px; border-radius:8px; cursor:pointer;">✕ Descartar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: WHATSAPP -->
+    <div id="tab-whatsapp" class="tab-content">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Conversa WhatsApp (simulação)</h2>
+          <div class="wa-panel">
+            <div class="wa-header">livemenu.ao · Taberna da Ilha</div>
+            <div class="wa-msg in">🎤 Áudio: "A moamba subiu para 9 mil e o choco já está disponível"<div class="time">13:42</div></div>
+            <div class="wa-msg out">📝 Alterações detectadas:<br>• Moamba de galinha: 8.500 → 9.000 Kz<br>• Choco frito: Esgotado → Disponível<br><br>Prévia: tabernadailha.livemenu.ao/preview/abc123<div class="time">13:42</div></div>
+            <div class="wa-msg in">✓ Publicar agora<div class="time">13:43</div></div>
+            <div class="wa-msg out">✅ Menu publicado com sucesso!<br>📱 QR Code actualizado.<br>🔗 tabernadailha.livemenu.ao<div class="time">13:43</div></div>
+            <div class="wa-input">
+              <input type="text" placeholder="Escreva uma mensagem...">
+              <button>Enviar</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Números Autorizados</h2>
+          <div class="menu-item"><span class="name">+244 923 456 789 (Dono)</span><span class="status ok">Activo</span></div>
+          <div class="menu-item"><span class="name">+244 912 345 678 (Gerente)</span><span class="status ok">Activo</span></div>
+          <div class="menu-item"><span class="name">+244 934 567 890 (Cozinha)</span><span class="status ok">Activo</span></div>
+          <button style="margin-top:12px; background:var(--laranja); color:#fff; border:none; padding:10px 20px; border-radius:8px; cursor:pointer;">+ Adicionar número</button>
+          <h2 style="margin-top:24px;">Histórico de Alterações</h2>
+          <div class="menu-item"><span class="name">28/11 13:43 — Áudio: moamba + choco</span><span class="status ok">Publicado</span></div>
+          <div class="menu-item"><span class="name">27/11 18:20 — Texto: cuca esgotada</span><span class="status ok">Publicado</span></div>
+          <div class="menu-item"><span class="name">25/11 12:00 — Foto do menu</span><span class="status ok">Montagem inicial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: QR -->
+    <div id="tab-qr" class="tab-content">
+      <div class="card">
+        <h2>QR Code para Mesa</h2>
+        <div class="qr-box">
+          <div class="qr-code">🔲</div>
+          <p style="font-weight:600;">tabernadailha.livemenu.ao</p>
+          <p style="color:var(--cinza); font-size:.85rem;">Imprima e coloque nas mesas. O QR Code não muda — o menu actualiza-se sozinho.</p>
+          <div style="margin-top:16px; display:flex; gap:8px; justify-content:center;">
+            <button style="background:var(--laranja); color:#fff; border:none; padding:10px 20px; border-radius:8px; cursor:pointer;">⬇️ Descarregar PNG</button>
+            <button style="background:var(--carvao); color:#fff; border:none; padding:10px 20px; border-radius:8px; cursor:pointer;">🖨️ Cartão A6 para imprimir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: PAGAMENTO -->
+    <div id="tab-pagamento" class="tab-content">
+      <div class="card">
+        <h2>Pagamento & Subscrição</h2>
+        <div class="grid-2">
+          <div>
+            <p><strong>Plano actual:</strong> Trimestral</p>
+            <p><strong>Valor:</strong> 16.200 Kz / 3 meses</p>
+            <p><strong>Expira:</strong> 28/02/2027</p>
+            <p><strong>Estado:</strong> <span style="color:var(--verde); font-weight:600;">Activo</span></p>
+          </div>
+          <div>
+            <h3 style="margin-bottom:8px;">Próxima referência</h3>
+            <div style="background:var(--creme); padding:16px; border-radius:10px; text-align:center;">
+              <p style="font-size:.8rem; color:var(--cinza);">Referência Multicaixa</p>
+              <p style="font-size:1.4rem; font-weight:800; color:var(--laranja); letter-spacing:2px;">009 456 789 012</p>
+              <p style="font-size:.8rem; color:var(--cinza);">Entidade: 12345 · Valor: 16.200 Kz</p>
+            </div>
+            <p style="color:var(--cinza); font-size:.8rem; margin-top:8px;">A IA envia esta referência no WhatsApp quando faltarem 5 dias para vencer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

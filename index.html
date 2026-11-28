@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>livemenu.ao — Menu Digital Sempre Actualizado pelo WhatsApp</title>
+<style>
+  :root {
+    --laranja: #E85D2A;
+    --carvao: #1F2937;
+    --creme: #FFF7F0;
+    --verde: #22C55E;
+    --cinza: #6B7280;
+    --branco: #FFFFFF;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: 'Inter', system-ui, sans-serif; color: var(--carvao); background: var(--branco); line-height:1.6; }
+  h1,h2,h3 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+  .container { max-width:1100px; margin:0 auto; padding:0 24px; }
+  /* NAV */
+  nav { background:var(--branco); border-bottom:1px solid #eee; padding:16px 0; position:sticky; top:0; z-index:10; }
+  nav .container { display:flex; justify-content:space-between; align-items:center; }
+  .logo { font-size:1.5rem; font-weight:800; color:var(--carvao); }
+  .logo span { color:var(--laranja); }
+  .nav-cta { background:var(--laranja); color:#fff; padding:10px 20px; border-radius:8px; text-decoration:none; font-weight:600; }
+  /* HERO */
+  .hero { background:linear-gradient(135deg, var(--creme) 0%, #fff 100%); padding:80px 0 60px; text-align:center; }
+  .hero h1 { font-size:2.8rem; line-height:1.15; margin-bottom:16px; }
+  .hero h1 .highlight { color:var(--laranja); }
+  .hero p { font-size:1.2rem; color:var(--cinza); max-width:600px; margin:0 auto 32px; }
+  .hero-cta { display:inline-flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+  .btn-primary { background:var(--laranja); color:#fff; padding:14px 28px; border-radius:10px; text-decoration:none; font-weight:700; font-size:1.05rem; }
+  .btn-secondary { background:var(--branco); color:var(--carvao); padding:14px 28px; border-radius:10px; text-decoration:none; font-weight:600; border:2px solid #ddd; }
+  .hero-mockup { margin-top:48px; background:var(--carvao); border-radius:16px; padding:24px; max-width:700px; margin-left:auto; margin-right:auto; color:#fff; }
+  .hero-mockup .phone { background:#111; border-radius:24px; padding:16px; max-width:320px; margin:0 auto; }
+  .wa-msg { background:#005c4b; padding:10px 14px; border-radius:12px; margin:8px 0; font-size:.9rem; text-align:left; }
+  .wa-msg.out { background:#202c33; margin-left:40px; }
+  /* SECTIONS */
+  section { padding:72px 0; }
+  section.alt { background:var(--creme); }
+  h2 { font-size:2rem; text-align:center; margin-bottom:12px; }
+  .section-sub { text-align:center; color:var(--cinza); max-width:600px; margin:0 auto 48px; }
+  /* PROBLEMA */
+  .problem-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; }
+  .problem-card { background:#fff; border:1px solid #eee; border-radius:12px; padding:24px; }
+  .problem-card .icon { font-size:2rem; margin-bottom:12px; }
+  .problem-card h3 { margin-bottom:8px; }
+  /* FEATURES */
+  .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px; }
+  .feature { text-align:center; padding:24px; }
+  .feature .icon { font-size:2.5rem; margin-bottom:12px; }
+  .feature h3 { margin-bottom:8px; }
+  /* HOW IT WORKS */
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px; counter-reset:step; }
+  .step { text-align:center; padding:24px; position:relative; }
+  .step-num { width:48px; height:48px; background:var(--laranja); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.2rem; margin:0 auto 16px; }
+  /* PRICING */
+  .pricing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; max-width:900px; margin:0 auto; }
+  .price-card { border:2px solid #eee; border-radius:16px; padding:32px 24px; text-align:center; background:#fff; }
+  .price-card.featured { border-color:var(--laranja); box-shadow:0 8px 24px rgba(232,93,42,.15); transform:scale(1.05); }
+  .price-card .badge { background:var(--laranja); color:#fff; padding:4px 12px; border-radius:20px; font-size:.8rem; font-weight:600; display:inline-block; margin-bottom:12px; }
+  .price-card h3 { font-size:1.2rem; margin-bottom:8px; }
+  .price-card .price { font-size:2.2rem; font-weight:800; color:var(--laranja); margin:12px 0; }
+  .price-card .price span { font-size:.9rem; color:var(--cinza); font-weight:400; }
+  .price-card ul { list-style:none; text-align:left; margin:16px 0; }
+  .price-card ul li { padding:6px 0; border-bottom:1px solid #f0f0f0; font-size:.9rem; }
+  .price-card ul li::before { content:"✓ "; color:var(--verde); font-weight:700; }
+  .price-card .cta { display:block; margin-top:16px; background:var(--laranja); color:#fff; padding:12px; border-radius:8px; text-decoration:none; font-weight:600; }
+  .price-card:not(.featured) .cta { background:var(--carvao); }
+  /* FAQ */
+  .faq { max-width:700px; margin:0 auto; }
+  .faq-item { border-bottom:1px solid #eee; padding:20px 0; }
+  .faq-item h3 { cursor:pointer; margin-bottom:8px; }
+  .faq-item p { color:var(--cinza); }
+  /* CTA FINAL */
+  .cta-final { background:var(--carvao); color:#fff; text-align:center; padding:72px 0; }
+  .cta-final h2 { color:#fff; }
+  .cta-final p { color:#ccc; margin-bottom:24px; }
+  /* FOOTER */
+  footer { background:#111; color:#888; padding:32px 0; text-align:center; font-size:.85rem; }
+  footer a { color:var(--laranja); text-decoration:none; }
+  @media (max-width:600px) {
+    .hero h1 { font-size:2rem; }
+    .pricing-grid { grid-template-columns:1fr; }
+    .price-card.featured { transform:none; }
+  }
+  /* ANIMATIONS */
+  @keyframes fadeInUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.05); } }
+  @keyframes typing { 0% { width:0; } 100% { width:100%; } }
+  @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
+  @keyframes slideIn { from { opacity:0; transform:translateX(-30px); } to { opacity:1; transform:translateX(0); } }
+  @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+  .animate-fade { animation: fadeInUp .6s ease-out both; }
+  .animate-float { animation: float 3s ease-in-out infinite; }
+  .wa-animated .wa-msg { opacity:0; animation: fadeInUp .5s ease-out forwards; }
+  .wa-animated .wa-msg:nth-child(1) { animation-delay:.3s; }
+  .wa-animated .wa-msg:nth-child(2) { animation-delay:1.2s; }
+  .wa-animated .wa-msg:nth-child(3) { animation-delay:2.1s; }
+  .wa-animated .wa-msg:nth-child(4) { animation-delay:3s; }
+  .feature:hover { animation: pulse .4s ease; }
+  .step-num { animation: float 2s ease-in-out infinite; }
+  .qr-code { animation: pulse 2s ease-in-out infinite; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">live<span>menu</span>.ao</div>
+    <a href="#precos" class="nav-cta">Ver Planos</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <h1>O menu do teu restaurante <span class="highlight">sempre actualizado</span>, sem sair do WhatsApp</h1>
+    <p>Actualiza preços, pratos esgotados e fotos com um áudio de 10 segundos. Os clientes veem o menu ao vivo no QR Code da mesa. Sem painéis web, sem complicação.</p>
+    <div class="hero-cta">
+      <a href="#como" class="btn-primary">Como Funciona</a>
+      <a href="#precos" class="btn-secondary">Ver Planos</a>
+    </div>
+    <div class="hero-mockup">
+      <div class="phone">
+        <div style="text-align:center; margin-bottom:12px; font-weight:600; color:#8696a0;">WhatsApp — livemenu.ao</div>
+        <div class="wa-msg">📝 <b>Taberna da Ilha</b> — Alterações pendentes:<br>• Moamba de galinha: 5.000 → 8.500 Kz<br>• Choco frito: ESGOTADO</div>
+        <div class="wa-msg out">✓ Publicar agora</div>
+        <div class="wa-msg">✅ Menu publicado! Link: tabernadailha.livemenu.ao<br>📱 QR Code actualizado.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANIMAÇÃO: FLUXO WHATSAPP -->
+<section class="alt" id="animacao">
+  <div class="container">
+    <h2>Veja em acção</h2>
+    <p class="section-sub">O fluxo completo: do áudio ao menu publicado, em segundos.</p>
+    <div style="display:flex; justify-content:center;">
+      <div class="wa-animated" style="background:#0b141a; border-radius:16px; padding:20px; max-width:360px; width:100%; box-shadow:0 8px 32px rgba(0,0,0,.2);">
+        <div style="text-align:center; padding:8px; border-bottom:1px solid #222; margin-bottom:12px; font-weight:600; color:#8696a0; font-size:.9rem;">WhatsApp — livemenu.ao</div>
+        <div class="wa-msg in">🎤 "A moamba subiu para 9 mil e o choco já está disponível"<span style="font-size:.7rem; color:#8696a0; display:block; text-align:right; margin-top:4px;">13:42</span></div>
+        <div class="wa-msg out">📝 Alterações:<br>• Moamba: 8.500 → 9.000 Kz<br>• Choco frito: Esgotado → Disponível<br><br>Prévia: tabernadailha.livemenu.ao/preview<span style="font-size:.7rem; color:#8696a0; display:block; text-align:right; margin-top:4px;">13:42</span></div>
+        <div class="wa-msg in">✓ Publicar agora<span style="font-size:.7rem; color:#8696a0; display:block; text-align:right; margin-top:4px;">13:43</span></div>
+        <div class="wa-msg out">✅ Menu publicado!<br>📱 QR Code actualizado.<br>🔗 tabernadailha.livemenu.ao<span style="font-size:.7rem; color:#8696a0; display:block; text-align:right; margin-top:4px;">13:43</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section>
+  <div class="container">
+    <h2>O problema que todos os restaurantes conhecem</h2>
+    <p class="section-sub">Menus em papel sujam, PDFs desactualizados e painéis web que ninguém tem tempo de abrir.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="icon">📄</div>
+        <h3>Menu de papel desactualizado</h3>
+        <p>O preço mudou ontem mas o menu impresso diz o preço antigo. O cliente reclama e o dono perde tempo a explicar.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">📱</div>
+        <h3>PDF no WhatsApp que ninguém actualiza</h3>
+        <p>Enviar o menu em PDF funciona uma vez. Quando os preços mudam, o ficheiro antigo continua a circular e ninguém actualiza.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">🖥️</div>
+        <h3>Painéis web que exigem tempo</h3>
+        <p>Entrar num backoffice, editar prato por prato, guardar e publicar. Quem tem tempo para isso no meio do serviço?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section class="alt">
+  <div class="container">
+    <h2>A solução: menu vivo pelo WhatsApp</h2>
+    <p class="section-sub">Com o livemenu.ao, o dono actualiza o menu com um áudio ou uma foto. A IA trata do resto.</p>
+    <div class="features">
+      <div class="feature">
+        <div class="icon">🎤</div>
+        <h3>Áudio de 10 segundos</h3>
+        <p>"A moamba subiu para 8.500 e acabou o choco." A IA percebe e aplica.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">📸</div>
+        <h3>Foto do menu existente</h3>
+        <p>Manda a foto ou PDF do menu actual. A IA monta tudo em 2 minutos.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">✅</div>
+        <h3>Prévia antes de publicar</h3>
+        <p>A IA mostra o que vai mudar. Só publica quando o dono diz "OK".</p>
+      </div>
+      <div class="feature">
+        <div class="icon">📱</div>
+        <h3>QR Code na mesa</h3>
+        <p>O cliente lê o QR e vê o menu ao vivo, sempre actualizado, no telemóvel.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🌐</div>
+        <h3>Subdomínio próprio</h3>
+        <p>casa.livemenu.ao — link directo para partilhar nas redes sociais.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">💳</div>
+        <h3>Pagamento por referência</h3>
+        <p>Referência Multicaixa automática. Sem comprovativos, sem confusão.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como">
+  <div class="container">
+    <h2>Como funciona em 4 passos</h2>
+    <p class="section-sub">Do cadastro ao menu ao vivo em minutos.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Cadastro</h3>
+        <p>O dono cria conta, regista 1-3 números de WhatsApp autorizados e escolhe o plano.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Envio do menu</h3>
+        <p>Envia a foto ou PDF do menu actual pelo WhatsApp. A IA monta tudo.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Aprovação</h3>
+        <p>A IA envia a prévia. O dono confirma com um toque.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Menu ao vivo</h3>
+        <p>QR Code e link prontos. Imprime e coloca nas mesas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇOS -->
+<section id="precos" class="alt">
+  <div class="container">
+    <h2>Planos simples, sem surpresas</h2>
+    <p class="section-sub">Paga por referência Multicaixa. Sem comprovativos manuais.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Mensal</h3>
+        <div class="price">6.000 <span>Kz/mês</span></div>
+        <ul>
+          <li>Menu digital ao vivo</li>
+          <li>Subdomínio próprio</li>
+          <li>QR Code para mesa</li>
+          <li>Actualizações ilimitadas</li>
+          <li>Suporte por IA</li>
+        </ul>
+        <a href="#" class="cta">Começar</a>
+      </div>
+      <div class="price-card featured">
+        <div class="badge">Mais popular</div>
+        <h3>Trimestral</h3>
+        <div class="price">16.200 <span>Kz/3 meses</span></div>
+        <ul>
+          <li>Tudo do Mensal</li>
+          <li>10% de desconto</li>
+          <li>Montagem incluída</li>
+          <li>Lembrete automático</li>
+        </ul>
+        <a href="#" class="cta">Começar</a>
+      </div>
+      <div class="price-card">
+        <h3>Semestral</h3>
+        <div class="price">30.000 <span>Kz/6 meses</span></div>
+        <ul>
+          <li>Tudo do Mensal</li>
+          <li>1 mês grátis</li>
+          <li>Montagem incluída</li>
+          <li>Suporte prioritário</li>
+        </ul>
+        <a href="#" class="cta">Começar</a>
+      </div>
+      <div class="price-card">
+        <h3>Anual</h3>
+        <div class="price">60.000 <span>Kz/ano</span></div>
+        <ul>
+          <li>Tudo do Mensal</li>
+          <li>2 meses grátis</li>
+          <li>Montagem incluída</li>
+          <li>Suporte prioritário</li>
+        </ul>
+        <a href="#" class="cta">Começar</a>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:24px; color:var(--cinza); font-size:.9rem;">
+      Taxa de montagem opcional: 15.000 Kz (só se preferir que a equipa trate de tudo).<br>
+      Envie o ficheiro do menu existente pelo WhatsApp e a IA monta sem custo extra.
+    </p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="container">
+    <h2>Perguntas frequentes</h2>
+    <p class="section-sub">Tudo o que precisa de saber antes de começar.</p>
+    <div class="faq">
+      <div class="faq-item">
+        <h3>Preciso de saber usar computador?</h3>
+        <p>Não. Tudo funciona pelo WhatsApp. Envie áudio, texto ou foto e a IA trata do resto.</p>
+      </div>
+      <div class="faq-item">
+        <h3>E se me enganar num preço?</h3>
+        <p>A IA mostra sempre uma prévia antes de publicar. Só publica quando confirma com "OK". E há histórico de versões para desfazer.</p>
+      </div>
+      <div class="faq-item">
+        <h3>O menu funciona sem internet no telemóvel do cliente?</h3>
+        <p>Não — o cliente precisa de internet para ver o menu. Mas o QR Code pode ser lido offline e o link abre quando houver rede.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Como é feito o pagamento?</h3>
+        <p>Por referência Multicaixa / Multicaixa Express. A IA envia a referência no WhatsApp. Quando paga, o sistema renova automaticamente.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Posso mudar de plano a qualquer momento?</h3>
+        <p>Sim. Basta enviar mensagem no WhatsApp e a IA trata da mudança.</p>
+      </div>
+      <div class="faq-item">
+        <h3>O menu é seguro?</h3>
+        <p>Sim. Cada restaurante tem os seus dados isolados. O menu só é alterado por números autorizados e sempre com confirmação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="container">
+    <h2>Pronto para ter o menu sempre actualizado?</h2>
+    <p>Comece hoje. Envie o ficheiro do seu menu pelo WhatsApp e tenha o QR Code pronto em minutos.</p>
+    <a href="#" class="btn-primary">Começar Agora</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>livemenu.ao — Menu digital sempre vivo &copy; 2026</p>
+    <p style="margin-top:8px;"><a href="#">Termos</a> · <a href="#">Privacidade</a> · <a href="#">Contacto</a></p>
+  </div>
+</footer>
+
+<script>
+// Loop the WhatsApp animation
+(function() {
+  const panel = document.querySelector('.wa-animated');
+  if (!panel) return;
+  const msgs = panel.querySelectorAll('.wa-msg');
+  function replay() {
+    msgs.forEach(m => { m.style.animation = 'none'; m.offsetHeight; m.style.animation = ''; });
+  }
+  setInterval(replay, 6000);
+})();
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+</script>
+</body>
+</html>
