@@ -98,7 +98,8 @@ svg.i{width:20px;height:20px;flex-shrink:0}
 .cats button[aria-pressed="true"]{background:var(--lm-flame);border-color:var(--lm-flame);color:#fff}
 .row{display:grid;grid-template-columns:64px 1fr 130px 132px;gap:16px;align-items:center;padding:12px;border:1px solid var(--lm-line);border-radius:var(--lm-radius-md);background:var(--lm-white);margin-bottom:10px;transition:background-color .4s}
 .row.flash{background:#FFF3E8}
-.ph{width:64px;height:64px;border-radius:12px;background:var(--g);position:relative;overflow:hidden}
+.ph{width:64px;height:64px;border-radius:12px;background:var(--g);position:relative;overflow:hidden;object-fit:cover;display:block;flex-shrink:0}
+.is-out .ph:not(.nophoto),.ph.off{filter:grayscale(1);opacity:.55}
 .ph.nophoto{background:repeating-linear-gradient(45deg,#F5EDE4 0 6px,#FBF6F1 6px 12px);border:1px dashed var(--lm-line);display:grid;place-items:center;color:var(--lm-slate)}
 .ph.nophoto svg{width:20px;height:20px}
 .row .nm{font-weight:600;font-size:15px}
@@ -254,7 +255,7 @@ dialog .device{max-height:78vh;overflow-y:auto}
   <symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></symbol>
 </svg>
 
-<div class="proto">Protótipo navegável com dados de exemplo. Nada aqui é guardado. <a href="index.html">Voltar ao site</a></div>
+<div class="proto">Protótipo navegável com dados de exemplo. Nada aqui é guardado. Fotos ilustrativas do Wikimedia Commons e do Unsplash (<a href="index.html#creditos">créditos</a>). <a href="index.html">Voltar ao site</a></div>
 
 <div class="app">
   <aside class="side" aria-label="Menu do painel">
@@ -285,7 +286,7 @@ dialog .device{max-height:78vh;overflow-y:auto}
 
       <div class="card draft" id="draftCard">
         <div class="card-h"><h2>Há uma prévia à tua espera</h2><span class="tag">Prévia</span></div>
-        <p class="empty" style="margin-bottom:6px">Do áudio das 13:42 · «a moamba subiu para 9 mil e o choco já chegou»</p>
+        <p class="empty" style="margin-bottom:6px">Do áudio das 13:42 · «a moamba subiu para 9 mil e as sardinhas já chegaram»</p>
         <div id="draftList"></div>
         <div class="actions"><button class="btn btn-go" type="button" id="draftOk">Publicar alterações</button><button class="btn btn-ghost" type="button" id="draftNo">Descartar</button></div>
       </div>
@@ -321,7 +322,7 @@ dialog .device{max-height:78vh;overflow-y:auto}
             <button type="button">Acabou o calulu</button>
             <button type="button">A Cuca passa a 1.200</button>
             <button type="button">Novo: Mufete 8.000</button>
-            <button type="button">O choco já voltou</button>
+            <button type="button">As sardinhas já voltaram</button>
           </div>
           <form class="composer" id="composer">
             <label for="msg" style="position:absolute;left:-9999px">Mensagem</label>
@@ -432,20 +433,26 @@ dialog .device{max-height:78vh;overflow-y:auto}
 const kz = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' Kz';
 const cats = ['Entradas','Pratos','Bebidas'];
 let curCat = 'Pratos';
+const FOTOS = {chamucas:['https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Chamu%C3%A7as_en_Afrique_portugaise.JPG/500px-Chamu%C3%A7as_en_Afrique_portugaise.JPG','Chamuças douradas com molho picante'],moamba:['https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Moamba_traditional_dish_in_Luanda.JPG/500px-Moamba_traditional_dish_in_Luanda.JPG','Moamba de galinha com funge, quiabos e feijão, servida em Luanda'],calulu:['https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Calulu.jpg/500px-Calulu.jpg','Calulu com folhas, quiabo e óleo de palma'],sardinhas:['https://images.unsplash.com/photo-1600699899970-b1c9fadd8f9e?w=600&h=600&fit=crop&auto=format&q=70','Sardinhas grelhadas com salada num prato branco'],mufete:['https://upload.wikimedia.org/wikipedia/commons/9/91/Mufete_-_traditional_food_of_Angola.jpg','Mufete: peixe grelhado com feijão de óleo de palma, banana e mandioca'],cabidela:['https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Cabidela_de_galinha.JPG/500px-Cabidela_de_galinha.JPG','Cabidela de galinha com funge'],cerveja:['https://images.unsplash.com/photo-1568146275834-e6666f70d8d8?w=600&h=600&fit=crop&auto=format&q=70','Caneca de cerveja bem gelada']};
+function phHTML(d, cam){
+  if (d.img && FOTOS[d.img]) return `<img class="ph${d.out?' off':''}" src="${FOTOS[d.img][0]}" alt="${FOTOS[d.img][1]}" width="64" height="64" loading="lazy" decoding="async">`;
+  return `<div class="ph${d.nophoto?' nophoto':''}" style="--g:linear-gradient(135deg,${d.g||'#eee,#ddd'})">${cam&&d.nophoto?'<svg aria-hidden="true"><use href="#i-cam"/></svg>':''}</div>`;
+}
 let dishes = [
-  {id:'sopa', cat:'Entradas', name:'Sopa de legumes', desc:'Da casa, todos os dias', price:2500, g:'#FDE7C7,#E9A86A', keys:['sopa']},
-  {id:'rissois', cat:'Entradas', name:'Rissóis de camarão', desc:'4 unidades', price:3000, g:'#FCD9B0,#D97706', keys:['rissois','rissol']},
-  {id:'moamba', cat:'Pratos', name:'Moamba de galinha', desc:'Funge, quiabos e jindungo', price:8500, g:'#F7C873,#C2410C', keys:['moamba']},
-  {id:'calulu', cat:'Pratos', name:'Calulu de peixe', desc:'Peixe seco, óleo de palma, batata-doce', price:9000, g:'#FCD9B0,#B45309', keys:['calulu']},
-  {id:'choco', cat:'Pratos', name:'Choco frito', desc:'Com batata frita e salada', price:7500, g:'#E5E7EB,#9CA3AF', out:true, keys:['choco']},
-  {id:'cabidela', cat:'Pratos', name:'Galinha de cabidela', desc:'Com arroz branco', price:8000, nophoto:true, keys:['cabidela']},
-  {id:'cuca', cat:'Bebidas', name:'Cuca (33 cl)', desc:'Bem gelada', price:1000, g:'#FDE68A,#D97706', keys:['cuca','cerveja']},
+  {id:'chamucas', cat:'Entradas', name:'Chamuças (4 un.)', desc:'Com molho picante da casa', price:2500, g:'#FDE7C7,#E9A86A', img:'chamucas', keys:['chamuca']},
+  {id:'rissois', cat:'Entradas', name:'Rissóis de camarão', desc:'4 unidades', price:3000, nophoto:true, keys:['rissois','rissol']},
+  {id:'moamba', cat:'Pratos', name:'Moamba de galinha', desc:'Funge, quiabos e jindungo', price:8500, g:'#F7C873,#C2410C', img:'moamba', keys:['moamba']},
+  {id:'calulu', cat:'Pratos', name:'Calulu de peixe', desc:'Peixe seco, óleo de palma, batata-doce', price:9000, g:'#FCD9B0,#B45309', img:'calulu', keys:['calulu']},
+  {id:'sardinhas', cat:'Pratos', name:'Sardinhas grelhadas', desc:'Com salada e batata cozida', price:7500, g:'#E5E7EB,#9CA3AF', img:'sardinhas', out:true, keys:['sardinha','choco']},
+  {id:'mufete', cat:'Pratos', name:'Mufete', desc:'Peixe grelhado, feijão de óleo de palma, banana', price:9500, g:'#FCD9B0,#B45309', img:'mufete', keys:['mufete']},
+  {id:'cabidela', cat:'Pratos', name:'Galinha de cabidela', desc:'Com arroz branco', price:8000, g:'#F7C873,#C2410C', img:'cabidela', keys:['cabidela']},
+  {id:'cuca', cat:'Bebidas', name:'Cuca (33 cl)', desc:'Bem gelada', price:1000, g:'#FDE68A,#D97706', img:'cerveja', keys:['cuca','cerveja']},
   {id:'agua', cat:'Bebidas', name:'Água (0,5 L)', desc:'', price:500, nophoto:true, keys:['agua']}
 ];
 const byId = id => dishes.find(d => d.id === id);
-let draft = [{type:'price', dish:byId('moamba'), price:9000}, {type:'in', dish:byId('choco')}];
+let draft = [{type:'price', dish:byId('moamba'), price:9000}, {type:'in', dish:byId('sardinhas')}];
 let feed = [
-  {t:'13:42', txt:'Áudio: moamba e choco', st:'dr', lbl:'Prévia'},
+  {t:'13:42', txt:'Áudio: moamba e sardinhas', st:'dr', lbl:'Prévia'},
   {t:'Ontem', txt:'Texto: «a Cuca esgotou»', st:'pub', lbl:'Publicado'},
   {t:'25/11', txt:'Foto do menu em papel', st:'new', lbl:'Montagem'}
 ];
@@ -481,7 +488,7 @@ function previewHTML(flash){
     <div class="pm-head"><div><h3>Taberna da Ilha</h3><small>Ilha de Luanda</small></div><span class="live"><span class="dot"></span><span class="lt">${changes>3?'Actualizado agora':'Actualizado hoje'}</span></span></div>` +
     cats.map(c => `<h4>${c}</h4>` + dishes.filter(d => d.cat===c).map(d => `
       <div class="dish${d.out?' out':''}${flash&&flash.includes(d.id)?' flash':''}">
-        <div class="ph${d.nophoto?' nophoto':''}" style="--g:linear-gradient(135deg,${d.g||'#eee,#ddd'})"></div>
+        ${phHTML(d)}
         <div class="dish-info"><div class="nm">${d.name}${d.out?'<span class="badge">Esgotado</span>':''}</div>${d.desc?`<div class="ds">${d.desc}</div>`:''}</div>
         <div class="pr">${d.old?`<s>${kz(d.old)}</s>`:''}${kz(d.price)}</div></div>`).join('')).join('') + `</div>`;
 }
@@ -501,7 +508,7 @@ function renderFeed(){
   document.getElementById('feed').innerHTML = feed.slice(0,6).map(f => `<li><time>${f.t}</time><span>${f.txt}</span><span class="st ${f.st}">${f.lbl}</span></li>`).join('');
   document.getElementById('stChanges').textContent = changes;
 }
-document.getElementById('draftOk').onclick = () => { const d = draft; draft = []; feed[0] = {t:'13:42', txt:'Áudio: moamba e choco', st:'pub', lbl:'Publicado'}; apply(d); toast('Publicado. O menu já está actualizado nas mesas.'); };
+document.getElementById('draftOk').onclick = () => { const d = draft; draft = []; feed[0] = {t:'13:42', txt:'Áudio: moamba e sardinhas', st:'pub', lbl:'Publicado'}; apply(d); toast('Publicado. O menu já está actualizado nas mesas.'); };
 document.getElementById('draftNo').onclick = () => { draft = []; feed.shift(); renderAll(); toast('Prévia descartada. Nada foi publicado.'); };
 
 /* ---------- Editor do menu ---------- */
@@ -512,7 +519,7 @@ function renderCats(){
 function renderRows(flash){
   document.getElementById('rows').innerHTML = dishes.filter(d => d.cat===curCat).map(d => `
     <div class="row${flash&&flash.includes(d.id)?' flash':''}" data-id="${d.id}">
-      <div class="ph${d.nophoto?' nophoto':''}" style="--g:linear-gradient(135deg,${d.g||'#eee,#ddd'})">${d.nophoto?'<svg aria-hidden="true"><use href="#i-cam"/></svg>':''}</div>
+      ${phHTML(d,true)}
       <div class="tx"><div class="nm">${d.name}${d.isNew?' <span class="st new">Novo</span>':''}</div><div class="ds">${d.desc||'&nbsp;'}</div></div>
       <label class="price-in"><span class="sr" style="position:absolute;left:-9999px">Preço de ${d.name}</span><input inputmode="numeric" value="${String(d.price).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}" data-price><span>Kz</span></label>
       <label class="tog"><input type="checkbox" ${d.out?'':'checked'} data-tog aria-label="${d.name} disponível"><span>${d.out?'Esgotado':'Disponível'}</span></label>
@@ -536,7 +543,7 @@ function renderRows(flash){
 /* ---------- WhatsApp ---------- */
 const chat = document.getElementById('chat');
 function bubble(html, who, t){ const b = document.createElement('div'); b.className = 'bub ' + who; b.innerHTML = html + `<time>${t||now()}</time>`; chat.appendChild(b); chat.scrollTop = chat.scrollHeight; return b; }
-bubble('Áudio · 0:09 · «A moamba subiu para 9 mil e o choco já chegou»', 'me', '13:42');
+bubble('Áudio · 0:09 · «A moamba subiu para 9 mil e as sardinhas já chegaram»', 'me', '13:42');
 bubble('<b>Prévia</b> pronta. Está no teu painel, em Resumo, à espera do «Publicar».', 'lm', '13:42');
 
 function parseNumber(t){
@@ -564,7 +571,7 @@ function send(text){
   setTimeout(() => {
     ty.remove();
     const ch = interpret(text);
-    if (!ch.length){ bubble('Não percebi qual prato mudou. Experimenta: «a moamba passa a 9.000» ou «acabou o choco».', 'lm'); return; }
+    if (!ch.length){ bubble('Não percebi qual prato mudou. Experimenta: «a moamba passa a 9.000» ou «acabaram as sardinhas».', 'lm'); return; }
     const b = bubble(`<b>Prévia</b>:${ch.map(c => { const [a,x] = describe(c); return `<span class="ch">• ${a}: ${x}</span>`; }).join('')}<span class="act"><button class="y" type="button">Publicar</button><button class="n" type="button">Corrigir</button></span>`, 'lm');
     const [y, n] = b.querySelectorAll('button');
     y.onclick = () => { y.disabled = n.disabled = true; apply(ch); feed.unshift({t:now(), txt:'WhatsApp: ' + text, st:'pub', lbl:'Publicado'}); renderFeed(); bubble('Publicado. O menu já está actualizado nas mesas.', 'lm'); };
