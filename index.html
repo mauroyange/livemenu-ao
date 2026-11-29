@@ -272,8 +272,8 @@ footer{background:#111827;color:#D1D5DB;padding:56px 0 34px;font-size:14px}
 .duo-card{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:#F3E8DC;box-shadow:0 30px 60px -30px rgba(17,24,39,.45)}
 .duo-card:first-child{transform:rotate(-1.2deg)}
 .duo-card:last-child{transform:rotate(1.2deg) translateY(36px)}
+.duo-card picture{display:block;width:100%;height:100%}
 .duo-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.duo-card:last-child img{object-position:center 85%}
 .duo-card:hover img{transform:scale(1.05)}
 .duo-tag{position:absolute;top:18px;left:18px;font-family:var(--lm-font-mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:rgba(255,247,240,.92);color:var(--lm-ink)}
 .duo-card:first-child .duo-tag{background:var(--lm-flame);color:#fff}
@@ -425,15 +425,15 @@ footer{background:#111827;color:#D1D5DB;padding:56px 0 34px;font-size:14px}
     </div>
     <div class="duo">
       <figure class="duo-card">
-        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Moamba_traditional_dish_in_Luanda.JPG/960px-Moamba_traditional_dish_in_Luanda.JPG" alt="Moamba de galinha com funge, quiabos e feijão, servida em Luanda" width="960" height="1200" loading="lazy" decoding="async">
+        <picture><source srcset="assets/fotos/moamba-de-galinha.webp" type="image/webp"><img src="assets/fotos/moamba-de-galinha.jpg" alt="Moamba de galinha com quiabos e jindungo num tacho de barro, com funge ao lado" width="900" height="1125" loading="lazy" decoding="async"></picture>
         <span class="duo-tag">Cozinha angolana</span>
         <figcaption class="duo-item"><div><b>Moamba de galinha</b><span>Funge, quiabos e jindungo</span></div><span class="price">8.500 Kz</span></figcaption>
       </figure>
       <span class="duo-vs" aria-hidden="true">&amp;</span>
       <figure class="duo-card">
-        <img src="https://images.unsplash.com/photo-1758384075930-6e3835d22b1d?w=900&h=1125&fit=crop&crop=bottom&auto=format&q=70" alt="Prato de sashimi de atum e salmão" width="900" height="1125" loading="lazy" decoding="async">
+        <picture><source srcset="assets/fotos/sushi-misto.webp" type="image/webp"><img src="assets/fotos/sushi-misto.jpg" alt="Sushi variado de salmão e atum numa tábua de madeira" width="900" height="1125" loading="lazy" decoding="async"></picture>
         <span class="duo-tag">Cozinha internacional</span>
-        <figcaption class="duo-item"><div><b>Sashimi misto</b><span>Atum, salmão e camarão</span></div><span class="price">12.000 Kz</span></figcaption>
+        <figcaption class="duo-item"><div><b>Sushi misto</b><span>Salmão, atum e maki</span></div><span class="price">12.000 Kz</span></figcaption>
       </figure>
     </div>
     <div class="duo-foot"><span>Fotos tiradas com o telemóvel</span><span>Enviadas pelo WhatsApp</span><span>No menu em segundos</span></div>
@@ -622,7 +622,7 @@ footer{background:#111827;color:#D1D5DB;padding:56px 0 34px;font-size:14px}
         <ul><li><a class="js-wa" data-msg="Olá, livemenu.ao" href="#">WhatsApp</a></li><li><a href="prototipo.html">Ver o painel (protótipo)</a></li></ul>
       </div>
     </div>
-    <div class="credits" id="creditos"><b>Créditos das fotografias.</b> Moamba de galinha: <a href="https://commons.wikimedia.org/wiki/File:Moamba_traditional_dish_in_Luanda.JPG" rel="noopener" target="_blank">Rui Gabriel Correia</a>, CC BY-SA 3.0; Sashimi: <a href="https://unsplash.com/photos/sashimi-platter-with-tuna-salmon-and-shrimp-moRC8S5K8AM" rel="noopener" target="_blank">Bundo Kim</a>, Licença Unsplash; Calulu: <a href="https://commons.wikimedia.org/wiki/File:Calulu.jpg" rel="noopener" target="_blank">elingunnur</a>, CC BY 3.0; Sardinhas grelhadas: <a href="https://unsplash.com/photos/N8-bMqUMS8g" rel="noopener" target="_blank">Alex Teixeira</a>, Licença Unsplash; Cerveja gelada: <a href="https://unsplash.com/photos/clear-glass-beer-mug-RiC3xI2n0KU" rel="noopener" target="_blank">Raphael Bernhart</a>, Licença Unsplash; Chamuças: <a href="https://commons.wikimedia.org/wiki/File:Chamu%C3%A7as_en_Afrique_portugaise.JPG" rel="noopener" target="_blank">Marianne Casamance</a>, CC BY-SA 4.0; Mufete: <a href="https://commons.wikimedia.org/wiki/File:Mufete_-_traditional_food_of_Angola.jpg" rel="noopener" target="_blank">Jk-1987</a>, CC BY-SA 4.0; Cabidela de galinha: <a href="https://commons.wikimedia.org/wiki/File:Cabidela_de_galinha.JPG" rel="noopener" target="_blank">Jrobal0</a>, CC BY-SA 4.0. Imagens do Wikimedia Commons e do Unsplash, usadas apenas como exemplo.</div>
+    <div class="credits" id="creditos"><b>Créditos das fotografias.</b> Moamba de galinha: <a href="https://commons.wikimedia.org/wiki/File:Moamba_traditional_dish_in_Luanda.JPG" rel="noopener" target="_blank">Rui Gabriel Correia</a>, CC BY-SA 3.0; Calulu: <a href="https://commons.wikimedia.org/wiki/File:Calulu.jpg" rel="noopener" target="_blank">elingunnur</a>, CC BY 3.0; Sardinhas grelhadas: <a href="https://unsplash.com/photos/N8-bMqUMS8g" rel="noopener" target="_blank">Alex Teixeira</a>, Licença Unsplash; Cerveja gelada: <a href="https://unsplash.com/photos/clear-glass-beer-mug-RiC3xI2n0KU" rel="noopener" target="_blank">Raphael Bernhart</a>, Licença Unsplash; Chamuças: <a href="https://commons.wikimedia.org/wiki/File:Chamu%C3%A7as_en_Afrique_portugaise.JPG" rel="noopener" target="_blank">Marianne Casamance</a>, CC BY-SA 4.0; Mufete: <a href="https://commons.wikimedia.org/wiki/File:Mufete_-_traditional_food_of_Angola.jpg" rel="noopener" target="_blank">Jk-1987</a>, CC BY-SA 4.0; Cabidela de galinha: <a href="https://commons.wikimedia.org/wiki/File:Cabidela_de_galinha.JPG" rel="noopener" target="_blank">Jrobal0</a>, CC BY-SA 4.0. Moamba de galinha da secção de pratos: imagem gerada com IA (Gemini). Sushi misto: imagem cedida pela livemenu.ao. Restantes imagens do Wikimedia Commons e do Unsplash, usadas apenas como exemplo.</div>
     <div class="legal"><span>© 2026 livemenu.ao</span><span>Luanda, Angola</span></div>
   </div>
 </footer>
