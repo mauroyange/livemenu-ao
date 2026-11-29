@@ -267,17 +267,25 @@ footer{background:#111827;color:#D1D5DB;padding:56px 0 34px;font-size:14px}
 .sticky.show{transform:none}
 .sticky .btn{width:100%;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
 @media(min-width:861px){.sticky{display:none}}
-/* Galeria de pratos */
-.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.gal figure{margin:0;position:relative;border-radius:var(--lm-radius-md);overflow:hidden;aspect-ratio:1;background:#F3E8DC}
-.gal figure:first-child{grid-column:span 2;grid-row:span 2}
-.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.gal figure:hover img{transform:scale(1.06)}
-.gal figcaption{position:absolute;inset:auto 0 0 0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(17,24,39,.82));color:#fff;font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:end;gap:8px}
-.gal figcaption small{font-family:var(--lm-font-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:3px 7px;border-radius:999px;background:rgba(255,255,255,.18);white-space:nowrap}
-.gal figcaption small.nac{background:var(--lm-flame)}
-.gal-note{margin-top:18px;font-size:13px;color:var(--lm-slate)}
-@media(max-width:860px){.gal{grid-template-columns:repeat(2,1fr);gap:10px}.gal figcaption{font-size:13px;padding:22px 10px 9px}}
+/* Nacional x Internacional */
+.duo{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.duo-card{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:#F3E8DC;box-shadow:0 30px 60px -30px rgba(17,24,39,.45)}
+.duo-card:first-child{transform:rotate(-1.2deg)}
+.duo-card:last-child{transform:rotate(1.2deg) translateY(36px)}
+.duo-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.duo-card:hover img{transform:scale(1.05)}
+.duo-tag{position:absolute;top:18px;left:18px;font-family:var(--lm-font-mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:rgba(255,247,240,.92);color:var(--lm-ink)}
+.duo-card:first-child .duo-tag{background:var(--lm-flame);color:#fff}
+.duo-item{position:absolute;left:18px;right:18px;bottom:18px;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.duo-item div{flex:1;min-width:0}
+.duo-item b{display:block;font-family:var(--lm-font-display);font-size:19px;font-weight:800;color:var(--lm-ink);line-height:1.2}
+.duo-item span{display:block;font-size:13px;color:var(--lm-slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duo-item .price{font-size:16px}
+.duo-vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:76px;height:76px;border-radius:50%;background:var(--lm-ink);color:#fff;display:grid;place-items:center;font-family:var(--lm-font-display);font-weight:800;font-style:italic;font-size:26px;border:6px solid var(--lm-cream)}
+.duo-foot{margin-top:72px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;font-size:15px;color:#374151}
+.duo-foot span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lm-flame);margin-right:10px;vertical-align:middle}
+.duo-note{margin-top:14px;text-align:center;font-size:12px;color:var(--lm-slate)}
+@media(max-width:760px){.duo{grid-template-columns:1fr;gap:16px}.duo-card,.duo-card:first-child,.duo-card:last-child{transform:none;aspect-ratio:4/4.4}.duo-vs{width:58px;height:58px;font-size:20px;border-width:5px}.duo-foot{margin-top:28px;justify-content:flex-start;flex-direction:column}.duo-note{text-align:left}}
 .credits{margin-top:26px;padding-top:18px;border-top:1px solid #1F2937;font-size:12px;color:#9CA3AF;line-height:1.7}
 .credits a{color:#D1D5DB}
 
@@ -412,23 +420,23 @@ footer{background:#111827;color:#D1D5DB;padding:56px 0 34px;font-size:14px}
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">Cada prato com fotografia</p><h2 style="margin-top:12px">Da moamba ao sushi, <em>o menu abre o apetite.</em></h2></div>
-      <p class="lede">Cozinha angolana, grelhados, pizzas ou sushi: cada prato aparece com a sua foto. O restaurante tira a fotografia com o telemóvel, manda-a pelo WhatsApp e ela entra no menu.</p>
+      <p class="lede">Cozinha angolana ou internacional, cada prato aparece com a sua foto. O restaurante tira a fotografia com o telemóvel, manda-a pelo WhatsApp e ela entra no menu.</p>
     </div>
-    <div class="gal">
-      <figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Moamba_traditional_dish_in_Luanda.JPG/960px-Moamba_traditional_dish_in_Luanda.JPG" alt="Moamba de galinha com funge, quiabos e feijão, servida em Luanda" width="600" height="600" loading="lazy" decoding="async"><figcaption>Moamba de galinha<small class="nac">Nacional</small></figcaption></figure>
-      <figure><img src="https://images.unsplash.com/photo-1600699899970-b1c9fadd8f9e?w=600&h=600&fit=crop&auto=format&q=70" alt="Sardinhas grelhadas com salada num prato branco" width="300" height="300" loading="lazy" decoding="async"><figcaption>Sardinhas grelhadas<small class="">Internacional</small></figcaption></figure>
-      <figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Calulu_de_carne_seca.JPG/500px-Calulu_de_carne_seca.JPG" alt="Calulu de carne seca com funge" width="300" height="300" loading="lazy" decoding="async"><figcaption>Calulu de carne seca<small class="nac">Nacional</small></figcaption></figure>
-      <figure><img src="https://images.unsplash.com/photo-1589187151053-5ec8818e661b?w=600&h=600&fit=crop&auto=format&q=70" alt="Pizza margherita vista de cima numa mesa de madeira" width="300" height="300" loading="lazy" decoding="async"><figcaption>Pizza margherita<small class="">Internacional</small></figcaption></figure>
-      <figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Cabidela_de_galinha.JPG/500px-Cabidela_de_galinha.JPG" alt="Cabidela de galinha com funge" width="300" height="300" loading="lazy" decoding="async"><figcaption>Cabidela de galinha<small class="nac">Nacional</small></figcaption></figure>
-      <figure><img src="https://images.unsplash.com/photo-1758384075930-6e3835d22b1d?w=600&h=600&fit=crop&auto=format&q=70" alt="Prato de sashimi de atum e salmão" width="300" height="300" loading="lazy" decoding="async"><figcaption>Sashimi<small class="">Internacional</small></figcaption></figure>
-      <figure><img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Mufete_-_traditional_food_of_Angola.jpg" alt="Mufete: peixe grelhado com feijão de óleo de palma, banana e mandioca" width="300" height="300" loading="lazy" decoding="async"><figcaption>Mufete<small class="nac">Nacional</small></figcaption></figure>
-      <figure><img src="https://images.unsplash.com/photo-1457460866886-40ef8d4b42a0?w=600&h=600&fit=crop&auto=format&q=70" alt="Hambúrguer com batata frita e cerveja num bar" width="300" height="300" loading="lazy" decoding="async"><figcaption>Hambúrguer da casa<small class="">Internacional</small></figcaption></figure>
-      <figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Chamu%C3%A7as_en_Afrique_portugaise.JPG/500px-Chamu%C3%A7as_en_Afrique_portugaise.JPG" alt="Chamuças douradas com molho picante" width="300" height="300" loading="lazy" decoding="async"><figcaption>Chamuças<small class="nac">Nacional</small></figcaption></figure>
-      <figure><img src="https://images.unsplash.com/photo-1781332146307-8cde54158c2c?w=600&h=600&fit=crop&auto=format&q=70" alt="Frango picante com arroz, batata frita e salada" width="300" height="300" loading="lazy" decoding="async"><figcaption>Frango picante<small class="">Internacional</small></figcaption></figure>
-      <figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Feij%C3%A3o_com_%C3%B3leo_de_palma.jpg/500px-Feij%C3%A3o_com_%C3%B3leo_de_palma.jpg" alt="Feijão de óleo de palma" width="300" height="300" loading="lazy" decoding="async"><figcaption>Feijão de óleo de palma<small class="nac">Nacional</small></figcaption></figure>
-      <figure><img src="https://images.unsplash.com/photo-1568146275834-e6666f70d8d8?w=600&h=600&fit=crop&auto=format&q=70" alt="Caneca de cerveja bem gelada" width="300" height="300" loading="lazy" decoding="async"><figcaption>Cerveja gelada<small class="">Bebidas</small></figcaption></figure>
+    <div class="duo">
+      <figure class="duo-card">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Moamba_traditional_dish_in_Luanda.JPG/960px-Moamba_traditional_dish_in_Luanda.JPG" alt="Moamba de galinha com funge, quiabos e feijão, servida em Luanda" width="960" height="1200" loading="lazy" decoding="async">
+        <span class="duo-tag">Cozinha angolana</span>
+        <figcaption class="duo-item"><div><b>Moamba de galinha</b><span>Funge, quiabos e jindungo</span></div><span class="price">8.500 Kz</span></figcaption>
+      </figure>
+      <span class="duo-vs" aria-hidden="true">&amp;</span>
+      <figure class="duo-card">
+        <img src="https://images.unsplash.com/photo-1758384075930-6e3835d22b1d?w=900&h=1125&fit=crop&auto=format&q=70" alt="Prato de sashimi de atum e salmão" width="900" height="1125" loading="lazy" decoding="async">
+        <span class="duo-tag">Cozinha internacional</span>
+        <figcaption class="duo-item"><div><b>Sashimi misto</b><span>Atum, salmão e camarão</span></div><span class="price">12.000 Kz</span></figcaption>
+      </figure>
     </div>
-    <p class="gal-note">Fotografias ilustrativas, com licença livre. Os créditos estão no fim da página.</p>
+    <div class="duo-foot"><span>Fotos tiradas com o telemóvel</span><span>Enviadas pelo WhatsApp</span><span>No menu em segundos</span></div>
+    <p class="duo-note">Fotografias e preços ilustrativos. Créditos no fim da página.</p>
   </div>
 </section>
 
@@ -613,7 +621,7 @@ footer{background:#111827;color:#D1D5DB;padding:56px 0 34px;font-size:14px}
         <ul><li><a class="js-wa" data-msg="Olá, livemenu.ao" href="#">WhatsApp</a></li><li><a href="prototipo.html">Ver o painel (protótipo)</a></li></ul>
       </div>
     </div>
-    <div class="credits" id="creditos"><b>Créditos das fotografias.</b> Moamba de galinha: <a href="https://commons.wikimedia.org/wiki/File:Moamba_traditional_dish_in_Luanda.JPG" rel="noopener" target="_blank">Rui Gabriel Correia</a>, CC BY-SA 3.0; Sardinhas grelhadas: <a href="https://unsplash.com/photos/N8-bMqUMS8g" rel="noopener" target="_blank">Alex Teixeira</a>, Licença Unsplash; Calulu de carne seca: <a href="https://commons.wikimedia.org/wiki/File:Calulu_de_carne_seca.JPG" rel="noopener" target="_blank">Jrobal0</a>, CC BY-SA 4.0; Pizza margherita: <a href="https://unsplash.com/photos/pizza-on-blue-ceramic-plate-frTrM7Gdkho" rel="noopener" target="_blank">Nadya Filatova</a>, Licença Unsplash; Cabidela de galinha: <a href="https://commons.wikimedia.org/wiki/File:Cabidela_de_galinha.JPG" rel="noopener" target="_blank">Jrobal0</a>, CC BY-SA 4.0; Sashimi: <a href="https://unsplash.com/photos/sashimi-platter-with-tuna-salmon-and-shrimp-moRC8S5K8AM" rel="noopener" target="_blank">Bundo Kim</a>, Licença Unsplash; Mufete: <a href="https://commons.wikimedia.org/wiki/File:Mufete_-_traditional_food_of_Angola.jpg" rel="noopener" target="_blank">Jk-1987</a>, CC BY-SA 4.0; Hambúrguer da casa: <a href="https://unsplash.com/photos/Nb_Q-M3Cdzg" rel="noopener" target="_blank">Edward Franklin</a>, Licença Unsplash; Chamuças: <a href="https://commons.wikimedia.org/wiki/File:Chamu%C3%A7as_en_Afrique_portugaise.JPG" rel="noopener" target="_blank">Marianne Casamance</a>, CC BY-SA 4.0; Frango picante: <a href="https://unsplash.com/photos/spicy-fried-chicken-with-rice-fries-and-vegetable-salad-HR3-htXzsqc" rel="noopener" target="_blank">Zayed Ahmed Zadu</a>, Licença Unsplash; Feijão de óleo de palma: <a href="https://commons.wikimedia.org/wiki/File:Feij%C3%A3o_com_%C3%B3leo_de_palma.jpg" rel="noopener" target="_blank">Adriao</a>, CC BY 3.0; Cerveja gelada: <a href="https://unsplash.com/photos/clear-glass-beer-mug-RiC3xI2n0KU" rel="noopener" target="_blank">Raphael Bernhart</a>, Licença Unsplash; Calulu: <a href="https://commons.wikimedia.org/wiki/File:Calulu.jpg" rel="noopener" target="_blank">elingunnur</a>, CC BY 3.0. Imagens do Wikimedia Commons e do Unsplash, usadas apenas como exemplo.</div>
+    <div class="credits" id="creditos"><b>Créditos das fotografias.</b> Moamba de galinha: <a href="https://commons.wikimedia.org/wiki/File:Moamba_traditional_dish_in_Luanda.JPG" rel="noopener" target="_blank">Rui Gabriel Correia</a>, CC BY-SA 3.0; Sashimi: <a href="https://unsplash.com/photos/sashimi-platter-with-tuna-salmon-and-shrimp-moRC8S5K8AM" rel="noopener" target="_blank">Bundo Kim</a>, Licença Unsplash; Calulu: <a href="https://commons.wikimedia.org/wiki/File:Calulu.jpg" rel="noopener" target="_blank">elingunnur</a>, CC BY 3.0; Sardinhas grelhadas: <a href="https://unsplash.com/photos/N8-bMqUMS8g" rel="noopener" target="_blank">Alex Teixeira</a>, Licença Unsplash; Cerveja gelada: <a href="https://unsplash.com/photos/clear-glass-beer-mug-RiC3xI2n0KU" rel="noopener" target="_blank">Raphael Bernhart</a>, Licença Unsplash; Chamuças: <a href="https://commons.wikimedia.org/wiki/File:Chamu%C3%A7as_en_Afrique_portugaise.JPG" rel="noopener" target="_blank">Marianne Casamance</a>, CC BY-SA 4.0; Mufete: <a href="https://commons.wikimedia.org/wiki/File:Mufete_-_traditional_food_of_Angola.jpg" rel="noopener" target="_blank">Jk-1987</a>, CC BY-SA 4.0; Cabidela de galinha: <a href="https://commons.wikimedia.org/wiki/File:Cabidela_de_galinha.JPG" rel="noopener" target="_blank">Jrobal0</a>, CC BY-SA 4.0. Imagens do Wikimedia Commons e do Unsplash, usadas apenas como exemplo.</div>
     <div class="legal"><span>© 2026 livemenu.ao</span><span>Luanda, Angola</span></div>
   </div>
 </footer>
